@@ -192,8 +192,34 @@ Close: Own your AI. Don't rent it.">
   </div>
 </section>
 
-<!-- 6. CLOSE -->
-<section class="dark" data-notes="8:45 to 10:00.
+<!-- 6. WHAT'S NEXT -->
+<section data-notes="8:15 to 9:00.
+What is next for Dr. Data: the Dr. Data AI Academy.
+Free one-hour workshops start January 2027. Each one builds a private AI system live for one real job.
+We also certify the people who onboard teams onto these systems.
+The easiest referral you can give me: invite one client to a workshop. Scan the code. Put your name in Who invited you, so I can thank you.">
+  <div class="kicker">What's next: Dr. Data AI Academy</div>
+  <h2>Free one-hour workshops start January 2027</h2>
+  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:40px; align-items:center">
+    <div>
+      <div class="cols" style="grid-template-columns:1fr 1fr; gap:10px 28px">
+        <div class="chip" style="text-align:left">Front Desk and Admin AI</div><div class="chip" style="text-align:left">Speed to Lead</div>
+        <div class="chip" style="text-align:left">Quote in Minutes</div><div class="chip" style="text-align:left">AI for law firms</div>
+        <div class="chip" style="text-align:left">AI for construction and the trades</div><div class="chip" style="text-align:left">AI for healthcare practices</div>
+        <div class="chip" style="text-align:left">AI for coaches and consultants</div><div class="chip" style="text-align:left">Certified AI Adoption training</div>
+      </div>
+      <div class="line">The easiest referral: invite one client to a workshop.</div>
+      <p class="sub" style="margin-top:8px">Free online · $49 in person · drdataevents.netlify.app/workshops</p>
+    </div>
+    <div style="text-align:center">
+      <div id="qr" style="width:300px; height:300px; background:#fff; padding:12px; border-radius:12px; margin:0 auto"></div>
+      <p class="sub" style="margin-top:10px; font-size:18px">Scan to reserve a seat</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CLOSE -->
+<section class="dark" data-notes="9:00 to 10:00.
 Four questions, and every one of you already knew the problem. That is my ideal client.
 Read the three phrases. If you hear one, introduce us. Just get me the name. I will do the rest.
 Mention the Academy workshops start January 2027.
@@ -225,7 +251,17 @@ End: I help you make dollars with your data.">
 </div>
 <div class="notes" id="notes"></div>
 
+<script src="../live/qrcode.js"></script>
 <script>
+(function () {
+  try {
+    var host = /netlify\.app$/.test(location.hostname) ? location.origin : "https://drdataevents.netlify.app";
+    var qr = qrcode(0, "M"); qr.addData(host + "/workshops/"); qr.make();
+    var n = qr.getModuleCount(), m = 2, size = n + m * 2, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+    document.getElementById("qr").innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" width="100%" height="100%"><path d="' + d + '" fill="#1A1A1A"/></svg>';
+  } catch (err) { document.getElementById("qr").textContent = "drdataevents.netlify.app/workshops"; }
+})();
 (function () {
   var slides = Array.prototype.slice.call(document.querySelectorAll("section"));
   var i = 0, notes = document.getElementById("notes"), count = document.getElementById("count");
