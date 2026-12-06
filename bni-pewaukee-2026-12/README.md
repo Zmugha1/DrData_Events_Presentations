@@ -1,14 +1,14 @@
-# BNI feature presentation: Four questions, four pens
+# BNI feature presentation: The four AI questions your clients are asking
 
 Ten minutes in the BNI Revenue by Referrals chapter, Pewaukee. December 2026.
 
-Format: Zubia asks a question, the room answers out loud, each answer earns a Dr. Data pen, then Zubia gives the answer with a diagram. Each answer shows on click.
+Format: Zubia asks the four AI and data questions owners ask most. The room answers first, then Zubia gives the Dr. Data answer with a diagram. Each answer shows on click. The close asks for referrals when members hear these questions.
 
 ## Run of show
 
 | Time | Slide | Content |
 |---|---|---|
-| 0:00 | 1 | Open: four questions, four pens |
+| 0:00 | 1 | Open: the four AI questions your clients are asking |
 | 0:30 | 2 | Q1: Is it safe to put client information into ChatGPT? Three-paths diagram |
 | 2:30 | 3 | Q2: How many systems hold your numbers? Five systems into one screen, then the demo |
 | 4:45 | 4 | Q3: What should AI do, and what stays with you? Code vs AI drafts, the four Zone questions |
@@ -38,5 +38,5 @@ Right arrow, space or click on the right half: reveal the answer, then next slid
 
 ## Prep
 
-- 12 pens.
+- Optional: Dr. Data pens as a thank-you for answers. Not part of the slides.
 - Seed one member to answer Question 1 first if the room is quiet.
