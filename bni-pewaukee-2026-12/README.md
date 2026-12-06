@@ -1,0 +1,42 @@
+# BNI feature presentation: Four questions, four pens
+
+Ten minutes in the BNI Revenue by Referrals chapter, Pewaukee. December 2026.
+
+Format: Zubia asks a question, the room answers out loud, each answer earns a Dr. Data pen, then Zubia gives the answer with a diagram. Each answer shows on click.
+
+## Run of show
+
+| Time | Slide | Content |
+|---|---|---|
+| 0:00 | 1 | Open: four questions, four pens |
+| 0:30 | 2 | Q1: Is it safe to put client information into ChatGPT? Three-paths diagram |
+| 2:30 | 3 | Q2: How many systems hold your numbers? Five systems into one screen, then the demo |
+| 4:45 | 4 | Q3: What should AI do, and what stays with you? Code vs AI drafts, the four Zone questions |
+| 6:30 | 5 | Q4: If you were out a month, what would stop? Capture flow and sample certificate |
+| 8:45 | 6 | Close: ideal client, three trigger phrases, referral ask |
+| backup | 7 | Sources |
+
+## Controls
+
+Right arrow, space or click on the right half: reveal the answer, then next slide. Left arrow: back. N: speaker notes.
+
+## Built
+
+- Seven-slide horizontal deck, 1600 by 900 stage, scaled to the screen.
+- Click-to-reveal answers and speaker notes with timings.
+
+## Planned (later steps)
+
+- Step 2: the demo at `bni-pewaukee-2026-12/demo/`. The "Open the demo" button on slide 3 points there and returns 404 until step 2 merges.
+- Step 3: full sample certificate page.
+
+## Rules followed
+
+- Synthetic data only. The certificate name on slide 5 is fictional and marked SAMPLE.
+- No compliance claims. Certificates are stated as not accredited.
+- The OpenAI training policy claim is sourced on slides 2 and 7.
+
+## Prep
+
+- 12 pens.
+- Seed one member to answer Question 1 first if the room is quiet.

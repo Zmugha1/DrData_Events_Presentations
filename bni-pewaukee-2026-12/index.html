@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four Questions, Four Pens | Dr. Data at BNI</title>
+<style>
+  :root { --navy:#2D4459; --teal:#3BBFBF; --coral:#F05F57; --cream:#FEFAF5; --slate:#7A8F95; --ink:#1A1A1A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--navy); font-family:Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); }
+  .deck { position:absolute; left:50%; top:50%; width:1600px; height:900px; transform-origin:center center; overflow:hidden; background:var(--cream); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  section { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:60px 110px 100px; background:var(--cream); }
+  section.on { display:flex; }
+  section.dark { background:var(--navy); color:var(--cream); }
+  h1 { font-size:76px; line-height:1.06; color:var(--navy); font-weight:800; }
+  h2 { font-size:44px; line-height:1.15; color:var(--navy); font-weight:800; margin-bottom:28px; }
+  .dark h1, .dark h2 { color:var(--cream); }
+  p, li { font-size:24px; line-height:1.45; }
+  .kicker { text-transform:uppercase; letter-spacing:.12em; font-size:16px; color:var(--teal); font-weight:700; margin-bottom:16px; }
+  .sub { color:var(--slate); margin-top:22px; }
+  .dark .sub { color:#c9d3d6; }
+  .q { font-size:58px; line-height:1.12; font-weight:800; color:var(--navy); max-width:1300px; }
+  .qnum { font-size:20px; font-weight:800; color:var(--teal); letter-spacing:.1em; margin-bottom:14px; }
+  .line { margin-top:26px; font-size:30px; font-weight:800; color:var(--navy); }
+  .src { margin-top:18px; font-size:14px; color:var(--slate); }
+  .step { visibility:hidden; opacity:0; transition:opacity .35s; }
+  .step.shown { visibility:visible; opacity:1; }
+  .row { display:flex; align-items:stretch; gap:18px; }
+  .box { flex:1; background:#fff; border:1px solid #e6e1d8; border-radius:12px; padding:18px 20px; }
+  .box h3 { font-size:22px; color:var(--navy); margin-bottom:8px; }
+  .box p { font-size:19px; line-height:1.4; }
+  .box.warn { border:2px solid var(--coral); }
+  .box.good { border:2px solid var(--teal); }
+  .box.solid { background:var(--navy); color:var(--cream); border-color:var(--navy); }
+  .box.solid h3 { color:var(--cream); }
+  .arrow { align-self:center; font-size:34px; color:var(--teal); font-weight:800; }
+  .center { text-align:center; }
+  .stack { display:flex; flex-direction:column; gap:12px; }
+  .chip { background:#fff; border:1px solid #e6e1d8; border-radius:10px; padding:12px 18px; font-size:21px; font-weight:600; color:var(--navy); text-align:center; }
+  .screen { background:var(--navy); color:var(--cream); border-radius:14px; padding:26px 28px; }
+  .screen h3 { font-size:26px; color:var(--cream); margin-bottom:10px; }
+  .screen p { font-size:19px; color:#dfe7ea; }
+  .btn { display:inline-block; margin-top:18px; background:var(--teal); color:var(--navy); font-weight:800; font-size:20px; padding:12px 22px; border-radius:10px; text-decoration:none; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .col { background:#fff; border-radius:12px; padding:22px 26px; border-top:8px solid var(--teal); }
+  .col.ai { border-top-color:var(--navy); }
+  .col h3 { font-size:26px; color:var(--navy); margin-bottom:6px; }
+  .col .rule { font-size:18px; color:var(--slate); margin-bottom:10px; }
+  .col li { font-size:21px; margin:.25em 0 .25em 1.1em; }
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px; }
+  .four div { background:var(--navy); color:var(--cream); border-radius:10px; padding:14px 16px; font-size:19px; font-weight:600; }
+  .cert { background:#fff; border:3px double var(--navy); border-radius:8px; padding:22px 26px; text-align:center; position:relative; }
+  .cert .t { font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); }
+  .cert .n { font-size:30px; font-weight:800; color:var(--navy); margin:6px 0; }
+  .cert .c { font-size:22px; font-weight:800; color:var(--teal); }
+  .cert .s { font-size:13px; color:var(--slate); margin-top:8px; }
+  .sample { position:absolute; top:10px; right:12px; font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--coral); border:2px solid var(--coral); padding:2px 6px; border-radius:4px; }
+  .listen { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:18px 0 6px; }
+  .listen div { background:#36506a; border:1px solid #4a6680; border-radius:10px; padding:16px 18px; font-size:22px; font-weight:600; color:var(--cream); }
+  ol.srcs li { font-size:19px; margin:.45em 0 .45em 1.2em; }
+  .brand { position:absolute; left:110px; bottom:26px; display:flex; align-items:center; gap:10px; font-size:14px; color:var(--slate); z-index:2; }
+  .brand img { height:34px; }
+  .count { position:absolute; right:40px; bottom:30px; font-size:14px; color:var(--slate); z-index:2; }
+  .notes { display:none; position:fixed; left:0; right:0; bottom:0; max-height:34vh; overflow:auto; background:#111; color:#eee; padding:1em 2em; font-size:15px; line-height:1.5; z-index:10; white-space:pre-line; }
+  .notes.show { display:block; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1. OPEN -->
+<section class="dark" data-notes="0:00 to 0:30.
+I am Zubia, Dr. Data. I build private AI systems for owner-led businesses.
+Today I ask four questions. Answer out loud. Every answer earns a Dr. Data pen.
+Then I show you how we answer it.
+Pens: 12 in your pocket. Two or three per question.">
+  <div class="kicker">BNI feature presentation</div>
+  <h1>Four questions.<br>Four pens.</h1>
+  <p class="sub">Answer out loud. Every answer earns a Dr. Data pen.</p>
+  <p class="sub">Dr. Zubia Mughal, Ed.D. · Dr. Data Decision Intelligence</p>
+</section>
+
+<!-- 2. Q1 -->
+<section data-notes="0:30 to 2:30.
+Ask the question. Wait. Take two or three answers. Hand out pens.
+If the room is quiet, your seeded member answers first.
+Click to reveal the answer.
+It depends on the account. On personal ChatGPT plans, Free, Plus and Pro, conversations can be used to train the models by default. You can switch that off in Data Controls.
+On business plans, Business, Enterprise and the API, inputs are not used for training by default.
+A private system keeps the data on a computer in your office.
+Close: Nothing leaves the building without the owner's approval.">
+  <div class="qnum">QUESTION 1</div>
+  <div class="q">Is it safe to put client information into ChatGPT?</div>
+  <div class="step" style="margin-top:34px">
+    <div class="row">
+      <div class="box solid center" style="flex:.7"><h3>One client email</h3><p>Names, numbers, a signed quote.</p></div>
+      <div class="arrow">→</div>
+      <div class="box warn"><h3>Personal ChatGPT</h3><p>Free, Plus, Pro. Can be used to train models by default. You can switch it off.</p></div>
+      <div class="box"><h3>Business plans</h3><p>Business, Enterprise, API. Not used for training by default.</p></div>
+      <div class="box good"><h3>Private system</h3><p>Runs on a computer in your office. The data stays there.</p></div>
+    </div>
+    <div class="line">Nothing leaves the building without the owner's approval.</div>
+    <p class="src">Source: OpenAI Help Center, "What if I want to keep my history on but disable model training?" help.openai.com/en/articles/8983130</p>
+  </div>
+</section>
+
+<!-- 3. Q2 -->
+<section data-notes="2:30 to 4:45.
+Ask. Expect four, six, too many. Pens.
+Click to reveal.
+Every owner adds the numbers up by hand. We pull them into one screen, so the owner sees the whole business at once.
+Click Open the demo. Show for 60 seconds: the morning brief, the pipeline, one quote. Point at one tooltip and one adoption prompt. Come back to the deck.
+Close: Data first. Decisions second. AI third.">
+  <div class="qnum">QUESTION 2</div>
+  <div class="q">How many different systems hold your business numbers?</div>
+  <div class="step" style="margin-top:34px">
+    <div class="row">
+      <div class="stack" style="flex:.8">
+        <div class="chip">CRM</div><div class="chip">Email</div><div class="chip">Spreadsheets</div><div class="chip">Accounting</div><div class="chip">Website</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="screen" style="flex:1.4">
+        <h3>One screen. Every morning.</h3>
+        <p>Today's brief. Open leads and quotes. Invoices due. Each number traced to the system it came from.</p>
+        <a class="btn" href="demo/" target="_blank" rel="noopener">Open the demo</a>
+      </div>
+    </div>
+    <div class="line">Data first. Decisions second. AI third.</div>
+  </div>
+</section>
+
+<!-- 4. Q3 -->
+<section data-notes="4:45 to 6:30.
+Ask. Expect the emails, the paperwork, not the judgment calls. Pens.
+Click to reveal.
+If the answer is a number, a date or a yes or no, plain code does it. Free, and the same way every time.
+If the answer is words, AI drafts it and a person approves it.
+Then the Find Your Zone check: before you hand any task to AI, ask four questions. Four yeses, delegate it. Anything less, the thinking stays with you.
+This also answers the job fear without naming it: AI takes only what you have mastered, and you move up to harder work.">
+  <div class="qnum">QUESTION 3</div>
+  <div class="q">What part of your work should AI do, and what should stay with you?</div>
+  <div class="step" style="margin-top:30px">
+    <div class="cols">
+      <div class="col"><h3>Code does it</h3><div class="rule">The answer is a number, a date or a yes or no.</div>
+        <ul><li>Invoice due dates</li><li>Quote totals</li><li>Appointment reminders</li></ul></div>
+      <div class="col ai"><h3>AI drafts. A person approves.</h3><div class="rule">The answer is words.</div>
+        <ul><li>Reply to a new inquiry</li><li>Follow-up email</li><li>Proposal summary</li></ul></div>
+    </div>
+    <div class="four">
+      <div>Can I state the rule?</div><div>Routine, or judgment?</div><div>Done it confidently before?</div><div>Same answer twice?</div>
+    </div>
+    <div class="line">Four yeses: delegate it. Anything less: the thinking stays with you.</div>
+  </div>
+</section>
+
+<!-- 5. Q4 -->
+<section data-notes="6:30 to 8:45.
+Ask. Owners laugh, then say everything. Pens.
+Click to reveal.
+When the expertise lives in one head, the business cannot run without the owner. It is also hard to sell.
+We capture how the owner decides, in the owner's own words. The rules run in a private system. A certified champion on the team runs it day to day.
+Hold up the sample certificate: Certified AI Adoption Champion, from the Dr. Data AI Academy. This one is a sample.
+Introduce Marcos: our first AI Adoption Advisor, in training now.
+Close: Own your AI. Don't rent it.">
+  <div class="qnum">QUESTION 4</div>
+  <div class="q">If you were out for a month, what would stop?</div>
+  <div class="step" style="margin-top:30px">
+    <div class="row">
+      <div class="box"><h3>Your head</h3><p>How you decide. Today, only you know.</p></div>
+      <div class="arrow">→</div>
+      <div class="box"><h3>Captured rules</h3><p>Your decisions, in your words.</p></div>
+      <div class="arrow">→</div>
+      <div class="box"><h3>Private system</h3><p>Runs the rules. Logs every action.</p></div>
+      <div class="arrow">→</div>
+      <div class="box good"><h3>Certified champion</h3><p>Runs it day to day. You step out.</p></div>
+    </div>
+    <div class="row" style="margin-top:20px; align-items:center">
+      <div class="cert" style="flex:1">
+        <span class="sample">SAMPLE</span>
+        <div class="t">Dr. Data AI Academy</div>
+        <div class="n">Jordan Ellis</div>
+        <div class="c">Certified AI Adoption Champion</div>
+        <div class="s">Not an accredited credential. Renews every year.</div>
+      </div>
+      <div style="flex:1.2; padding-left:10px">
+        <div class="line" style="margin-top:0">Own your AI. Don't rent it.</div>
+        <p class="sub" style="margin-top:10px">A business that runs without the owner is worth more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CLOSE -->
+<section class="dark" data-notes="8:45 to 10:00.
+Four questions, and every one of you already knew the problem. That is my ideal client.
+Read the three phrases. If you hear one, introduce us. Just get me the name. I will do the rest.
+Mention the Academy workshops start January 2027.
+End: I help you make dollars with your data.">
+  <div class="kicker">Who to send me</div>
+  <h2>An owner-led business, 5 to 50 people, where every hard question lands on the owner's desk.</h2>
+  <p style="color:#c9d3d6">Listen for:</p>
+  <div class="listen">
+    <div>"I'm the bottleneck."</div>
+    <div>"I need my processes written down."</div>
+    <div>"Is it safe to put this in ChatGPT?"</div>
+  </div>
+  <p class="sub">Just get me the name. I'll do the rest.</p>
+  <p class="sub">Dr. Data AI Academy workshops start January 2027 · drdatadecisionintelligence.com/academy</p>
+</section>
+
+<!-- 7. SOURCES -->
+<section data-notes="Backup slide. Show only if asked.">
+  <h2>Sources</h2>
+  <ol class="srcs">
+    <li>OpenAI Help Center, "What if I want to keep my history on but disable model training?": personal Free, Plus and Pro plans share data for training by default with an opt-out; Business, Enterprise, Edu and API are not used for training by default. help.openai.com/en/articles/8983130</li>
+    <li>OpenAI Help Center, "How your data is used to improve model performance." help.openai.com/en/articles/5722486</li>
+    <li>The demo uses synthetic data only. Dr. Data AI Academy certificates are not academic degrees, professional licenses or accredited credentials.</li>
+  </ol>
+</section>
+
+<div class="brand"><img src="../live/mascot.png" alt="Dr. Data">Dr. Data Decision Intelligence</div>
+<div class="count" id="count"></div>
+</div>
+<div class="notes" id="notes"></div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll("section"));
+  var i = 0, notes = document.getElementById("notes"), count = document.getElementById("count");
+  var deck = document.getElementById("deck");
+  function fit() {
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit); fit();
+  function steps() { return Array.prototype.slice.call(slides[i].querySelectorAll(".step")); }
+  function show(n, revealAll) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    steps().forEach(function (el) { el.classList.toggle("shown", !!revealAll); });
+    count.textContent = (i + 1) + " / " + slides.length;
+    notes.textContent = slides[i].getAttribute("data-notes") || "";
+    location.hash = String(i + 1);
+  }
+  function next() {
+    var hidden = steps().filter(function (el) { return !el.classList.contains("shown"); });
+    if (hidden.length) hidden[0].classList.add("shown"); else show(i + 1);
+  }
+  function prev() {
+    var shown = steps().filter(function (el) { return el.classList.contains("shown"); });
+    if (shown.length) shown[shown.length - 1].classList.remove("shown"); else show(i - 1, true);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") next();
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
+    else if (e.key === "n" || e.key === "N") notes.classList.toggle("show");
+  });
+  deck.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    if (e.clientX > window.innerWidth / 2) next(); else prev();
+  });
+  show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+})();
+</script>
+</body>
+</html>
