@@ -24,10 +24,10 @@ Right arrow, space or click on the right half: reveal the answer, then next slid
 
 - Seven-slide horizontal deck, 1600 by 900 stage, scaled to the screen.
 - Click-to-reveal answers and speaker notes with timings.
+- Demo at `demo/`: a sample 25-person fab shop. Morning brief with sources on every number, AI drafts that wait for approval, code-flagged dates, pipeline, quote builder calculated by code, and a team adoption view (90-day plan, Zone mode per person, nudge and coach buttons). Five-step onboarding tour on first visit, info tips on every panel, owner and champion views. Synthetic data only. Opens offline from the file.
 
 ## Planned (later steps)
 
-- Step 2: the demo at `bni-pewaukee-2026-12/demo/`. The "Open the demo" button on slide 3 points there and returns 404 until step 2 merges.
 - Step 3: full sample certificate page.
 
 ## Rules followed

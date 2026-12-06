@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Private Hub Demo | Dr. Data Decision Intelligence</title>
+<style>
+  :root { --navy:#2D4459; --teal:#3BBFBF; --coral:#F05F57; --cream:#FEFAF5; --slate:#7A8F95; --ink:#1A1A1A; --line:#e6e1d8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--cream); color:var(--ink); font-size:15px; }
+  header { background:var(--navy); color:var(--cream); padding:12px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header img { height:34px; }
+  header .t { font-weight:800; font-size:17px; }
+  header .co { font-size:13px; color:#c9d3d6; }
+  header .sp { flex:1; }
+  .role { display:flex; gap:6px; align-items:center; font-size:13px; }
+  .role button { background:#36506a; color:var(--cream); border:1px solid #4a6680; border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; }
+  .role button.on { background:var(--teal); color:var(--navy); border-color:var(--teal); font-weight:700; }
+  .banner { background:#eef8f8; border-bottom:1px solid var(--line); padding:6px 24px; font-size:12.5px; color:var(--navy); }
+  nav { display:flex; gap:4px; padding:12px 24px 0; border-bottom:1px solid var(--line); background:#fff; flex-wrap:wrap; }
+  nav button { background:none; border:none; padding:10px 14px; font-size:15px; font-weight:600; color:var(--slate); cursor:pointer; border-bottom:3px solid transparent; }
+  nav button.on { color:var(--navy); border-bottom-color:var(--teal); }
+  nav .tour { margin-left:auto; color:var(--teal); }
+  main { padding:22px 24px 60px; max-width:1240px; margin:0 auto; }
+  .view { display:none; } .view.on { display:block; }
+  h2 { font-size:22px; color:var(--navy); margin-bottom:4px; }
+  .muted { color:var(--slate); font-size:13px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:16px 0; }
+  .grid2 { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; position:relative; }
+  .card h3 { font-size:16px; color:var(--navy); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .kpi .v { font-size:28px; font-weight:800; color:var(--navy); }
+  .kpi .l { font-size:13px; color:var(--slate); }
+  .src { display:inline-block; margin-top:8px; font-size:11.5px; background:#f2f5f6; color:var(--slate); border-radius:20px; padding:2px 9px; }
+  .code { background:#e9f7f7; color:#1f7f7f; }
+  .ai { background:#eceff4; color:var(--navy); }
+  .info { display:inline-flex; width:18px; height:18px; border-radius:50%; background:#eef1f2; color:var(--navy); font-size:11px; font-weight:800; align-items:center; justify-content:center; cursor:pointer; position:relative; border:none; }
+  .info .tip { display:none; position:absolute; left:24px; top:-6px; width:260px; background:var(--navy); color:var(--cream); font-weight:400; font-size:12.5px; line-height:1.4; padding:10px 12px; border-radius:8px; z-index:20; text-align:left; }
+  .info:hover .tip, .info.open .tip { display:block; }
+  .item { display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--line); }
+  .item:first-of-type { border-top:none; }
+  .item .what { flex:1; }
+  .item .what b { color:var(--navy); }
+  .btn { background:var(--navy); color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .btn.alt { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  .btn.teal { background:var(--teal); color:var(--navy); }
+  .draft { display:none; margin-top:10px; background:#f7f9fa; border:1px dashed var(--slate); border-radius:10px; padding:12px; font-size:14px; }
+  .draft.on { display:block; }
+  .draft .lbl { font-size:11.5px; font-weight:700; color:var(--slate); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
+  .draft .acts { margin-top:10px; display:flex; gap:8px; }
+  .prompt { background:#eef8f8; border:1px solid var(--teal); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .prompt b { color:var(--navy); }
+  .prompt .acts { margin-top:8px; display:flex; gap:8px; }
+  .check li { list-style:none; padding:6px 0; display:flex; gap:8px; align-items:center; font-size:14px; }
+  .check input { width:16px; height:16px; accent-color:var(--teal); }
+  .board { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+  .colh { font-weight:700; color:var(--navy); font-size:14px; margin-bottom:8px; display:flex; gap:6px; align-items:center; }
+  .lane { background:#f4f1ec; border-radius:10px; padding:10px; min-height:280px; }
+  .deal { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:8px; font-size:13px; }
+  .deal b { display:block; color:var(--navy); }
+  .score { float:right; font-size:11px; font-weight:700; border-radius:10px; padding:1px 7px; background:#e9f7f7; color:#1f7f7f; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--navy); font-size:13px; }
+  .tag { font-size:11.5px; font-weight:700; border-radius:10px; padding:2px 8px; }
+  .t-zone { background:#e9f7f7; color:#1f7f7f; }
+  .t-learn { background:#eceff4; color:var(--navy); }
+  .t-watch { background:#fde8e6; color:#b23a33; }
+  .form { display:grid; grid-template-columns:repeat(4,1fr) auto; gap:10px; align-items:end; margin-top:10px; }
+  .form label { font-size:12.5px; color:var(--slate); display:block; margin-bottom:4px; }
+  .form input, .form select { width:100%; padding:8px; border:1px solid var(--line); border-radius:8px; font-size:14px; }
+  .result { margin-top:12px; font-size:14px; }
+  .bar { height:12px; background:#eef1f2; border-radius:8px; overflow:hidden; margin:8px 0 4px; }
+  .bar div { height:100%; background:var(--teal); }
+  .phase { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+  .phase div { border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; }
+  .phase .now { border-color:var(--teal); background:#f2fbfb; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; display:none; z-index:60; }
+  .toast.on { display:block; }
+  .mask { position:fixed; inset:0; background:rgba(26,26,26,.45); z-index:40; display:none; }
+  .mask.on { display:block; }
+  .hl { position:relative; z-index:45; box-shadow:0 0 0 4px var(--teal); border-radius:12px; }
+  .tourbox { position:fixed; z-index:50; width:340px; background:#fff; border-radius:12px; padding:16px 18px; box-shadow:0 10px 30px rgba(0,0,0,.25); display:none; }
+  .tourbox.on { display:block; }
+  .tourbox .n { font-size:12px; color:var(--slate); }
+  .tourbox h4 { color:var(--navy); font-size:16px; margin:4px 0 6px; }
+  .tourbox p { font-size:14px; line-height:1.45; }
+  .tourbox .acts { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
+  .owner-only, .champ-only { display:none; }
+  body.owner .owner-only, body.champ .champ-only { display:block; }
+  @media (max-width:900px) { .grid4, .board { grid-template-columns:1fr 1fr; } .grid2, .form, .phase { grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="owner">
+
+<header>
+  <img src="../../live/mascot.png" alt="Dr. Data">
+  <div><div class="t">Dr. Data Private Hub</div><div class="co">Sample company: Ridgeline Metal Works · custom fabrication and supply · 25 people</div></div>
+  <div class="sp"></div>
+  <div class="role" id="roleSwitch">View as:
+    <button data-role="owner" class="on">Owner</button>
+    <button data-role="champ">Office manager (champion)</button>
+  </div>
+</header>
+<div class="banner">Demo with synthetic data. No real company, person or client appears here. Runs on a computer in the office in a live install.</div>
+
+<nav id="tabs">
+  <button data-v="brief" class="on">Morning brief</button>
+  <button data-v="pipe">Pipeline</button>
+  <button data-v="quotes">Quotes</button>
+  <button data-v="team">Team adoption</button>
+  <button class="tour" id="tourBtn">Start the tour</button>
+</nav>
+
+<main>
+
+<!-- MORNING BRIEF -->
+<section class="view on" id="v-brief">
+  <h2>Good morning, Dana</h2>
+  <div class="muted">Tuesday brief · built at 6:00 am from five systems</div>
+
+  <div class="grid4" id="kpis">
+    <div class="card kpi"><div class="v">$186,400</div><div class="l">Open quotes (12)</div><span class="src">Source: quote log</span></div>
+    <div class="card kpi"><div class="v">$42,150</div><div class="l">Invoices due this week (7)</div><span class="src">Source: accounting</span></div>
+    <div class="card kpi"><div class="v">5</div><div class="l">New inquiries overnight</div><span class="src">Source: website form and email</span></div>
+    <div class="card kpi"><div class="v">9</div><div class="l">Jobs on the shop floor</div><span class="src">Source: shop schedule</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="today">
+      <h3>Today <button class="info">i<span class="tip">The brief ranks today's work. Numbers and dates are flagged by code rules. Anything with words is drafted by AI and waits for a person to approve it.</span></button></h3>
+      <div class="item"><div class="what"><b>Inquiry from Pell Harrow Construction</b><br>Stair rail, 40 ft, powder coated. Asked for a price by Friday.<br><span class="src ai">AI drafted a reply in your words</span></div>
+        <button class="btn" data-draft="d1">Review draft</button></div>
+      <div class="draft" id="d1"><div class="lbl">AI draft · waits for your approval</div>
+        Thanks for reaching out. We can quote a 40 ft powder-coated stair rail. To price it, please send the drawing or site measurements and your color. We will have a number to you by Thursday.
+        <div class="acts"><button class="btn teal" data-approve="d1">Approve and send</button><button class="btn alt">Edit</button></div></div>
+      <div class="item"><div class="what"><b>Invoice INV-2207 is 14 days past due</b><br>Kettle Ridge Supply · $6,820<br><span class="src code">Flagged by code: due date plus 14 days</span></div>
+        <button class="btn alt" data-toast="Reminder queued for your approval.">Queue reminder</button></div>
+      <div class="item"><div class="what"><b>Quote Q-1042 has had no reply for 9 days</b><br>Ostrow Dairy · $24,600<br><span class="src code">Flagged by code: no reply after 7 days</span></div>
+        <button class="btn alt" data-draft="d2">Review follow-up</button></div>
+      <div class="draft" id="d2"><div class="lbl">AI draft · waits for your approval</div>
+        Checking in on the platform quote we sent on the 3rd. Steel prices are holding through the end of the month. Happy to walk through any line on a quick call.
+        <div class="acts"><button class="btn teal" data-approve="d2">Approve and send</button><button class="btn alt">Edit</button></div></div>
+    </div>
+
+    <div>
+      <div class="prompt" id="nudge">
+        <b>2 drafts are waiting for you.</b><br>Approving them in the morning keeps reply time under one day.
+        <div class="acts"><button class="btn teal" data-goto-draft="d1">Review now</button><button class="btn alt" data-toast="Reminder set for 1:00 pm.">Remind me at 1 pm</button></div>
+      </div>
+      <div class="prompt">
+        <b>Try this next</b><br>Ask the Hub: "Which quotes are older than 30 days?"
+        <div class="acts"><button class="btn alt" data-toast="3 quotes are older than 30 days. Opening the Quotes tab.">Ask it</button></div>
+      </div>
+      <div class="card" id="week1">
+        <h3>Your first week <button class="info">i<span class="tip">Each role gets a short checklist for the first week. Your champion sees who has finished theirs.</span></button></h3>
+        <ul class="check owner-only">
+          <li><input type="checkbox" checked> Read the morning brief</li>
+          <li><input type="checkbox" checked> Approve your first AI draft</li>
+          <li><input type="checkbox"> Confirm the overdue invoice rule</li>
+          <li><input type="checkbox"> Set your 90-day success measure</li>
+        </ul>
+        <ul class="check champ-only">
+          <li><input type="checkbox" checked> Log in each staff member</li>
+          <li><input type="checkbox" checked> Run the Find Your Zone check with each role</li>
+          <li><input type="checkbox"> Review this week's adoption numbers</li>
+          <li><input type="checkbox"> Send one nudge to anyone not logging in</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="view" id="v-pipe">
+  <h2>Pipeline</h2>
+  <div class="muted">Every inquiry from website, email and phone, in one place. Lead scores come from your own won and lost jobs.</div>
+  <div class="board" id="board">
+    <div><div class="colh">New <button class="info">i<span class="tip">New inquiries land here within minutes. The score is a rule you set: job type, size and how fast they need it.</span></button></div><div class="lane">
+      <div class="deal"><span class="score">82</span><b>Pell Harrow Construction</b>Stair rail · est. $9,800</div>
+      <div class="deal"><span class="score">64</span><b>Brightwater Brewing</b>Platform repair · est. $3,200</div>
+      <div class="deal"><span class="score">41</span><b>Walk-in customer</b>Gate hinge · est. $400</div></div></div>
+    <div><div class="colh">Quoted</div><div class="lane">
+      <div class="deal"><span class="score">77</span><b>Ostrow Dairy</b>Mezzanine platform · $24,600</div>
+      <div class="deal"><span class="score">70</span><b>Fenwick Farms</b>Equipment guards · $11,300</div></div></div>
+    <div><div class="colh">Won</div><div class="lane">
+      <div class="deal"><b>Kettle Ridge Supply</b>Racking brackets · $6,820</div>
+      <div class="deal"><b>Marlow Builders</b>Structural beams · $38,900</div></div></div>
+    <div><div class="colh">Lost <button class="info">i<span class="tip">Lost jobs train the score. The Hub records the reason you give, in your words.</span></button></div><div class="lane">
+      <div class="deal"><b>Harbor Signs</b>Sign frame · price</div></div></div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="view" id="v-quotes">
+  <h2>Quotes</h2>
+  <div class="muted">Totals are calculated by code from your rate sheet. The same inputs give the same price every time.</div>
+  <div class="card" id="builder" style="margin-top:14px">
+    <h3>Build a quote <button class="info">i<span class="tip">Code does the math from your rates. AI only writes the cover note, and a person approves it.</span></button></h3>
+    <div class="form">
+      <div><label>Material</label><select id="mat"><option value="1.15">Mild steel ($1.15/lb)</option><option value="3.40">Stainless ($3.40/lb)</option><option value="2.10">Aluminum ($2.10/lb)</option></select></div>
+      <div><label>Weight (lb)</label><input id="wt" type="number" value="850"></div>
+      <div><label>Shop hours</label><input id="hrs" type="number" value="22"></div>
+      <div><label>Finish</label><select id="fin"><option value="0">None</option><option value="650">Powder coat ($650)</option><option value="900">Galvanize ($900)</option></select></div>
+      <button class="btn" id="calc">Calculate</button>
+    </div>
+    <div class="result" id="out"></div>
+    <div class="muted" style="margin-top:6px">Rate sheet: shop labor $95/hr · margin 22% · sample rates.</div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <table>
+      <tr><th>Quote</th><th>Customer</th><th>Job</th><th>Total</th><th>Age</th></tr>
+      <tr><td>Q-1042</td><td>Ostrow Dairy</td><td>Mezzanine platform</td><td>$24,600</td><td>9 days</td></tr>
+      <tr><td>Q-1039</td><td>Fenwick Farms</td><td>Equipment guards</td><td>$11,300</td><td>12 days</td></tr>
+      <tr><td>Q-1031</td><td>Lindell Mills</td><td>Hopper repair</td><td>$7,450</td><td>34 days</td></tr>
+      <tr><td>Q-1027</td><td>Crane Hollow Co-op</td><td>Loading ramp</td><td>$18,900</td><td>41 days</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- TEAM ADOPTION -->
+<section class="view" id="v-team">
+  <h2>Team adoption</h2>
+  <div class="muted">Champion: Priya, office manager · Certified AI Adoption Champion in training · Day 23 of 90</div>
+  <div class="card" id="plan" style="margin-top:14px">
+    <h3>90-day adoption plan <button class="info">i<span class="tip">The owner and champion agree on one success measure on day 1. Here: reply to every inquiry within one business day.</span></button></h3>
+    <div class="bar"><div style="width:26%"></div></div>
+    <div class="muted">Success measure: every inquiry answered within one business day. This week: 92%.</div>
+    <div class="phase">
+      <div class="now"><b>Days 1 to 30</b><br>Everyone logs in daily. Drafts approved each morning.</div>
+      <div><b>Days 31 to 60</b><br>Quotes built in the Hub. Old spreadsheet retired.</div>
+      <div><b>Days 61 to 90</b><br>Owner reads the brief, not the inbox. Review the results.</div>
+    </div>
+  </div>
+  <div class="card" id="people" style="margin-top:14px">
+    <h3>This week by person <button class="info">i<span class="tip">Zone mode comes from how each person uses the Hub. Learning is expected early. A flag means AI output is being accepted without review.</span></button></h3>
+    <table>
+      <tr><th>Person</th><th>Role</th><th>Days active</th><th>Drafts reviewed</th><th>Zone mode</th><th></th></tr>
+      <tr><td>Dana</td><td>Owner</td><td>5 of 5</td><td>14</td><td><span class="tag t-zone">In Zone</span></td><td></td></tr>
+      <tr><td>Luis</td><td>Estimator</td><td>5 of 5</td><td>9</td><td><span class="tag t-zone">In Zone</span></td><td></td></tr>
+      <tr><td>Mark</td><td>Sales</td><td>4 of 5</td><td>11</td><td><span class="tag t-learn">Learning</span></td><td></td></tr>
+      <tr><td>Teresa</td><td>Shop foreman</td><td>1 of 5</td><td>0</td><td><span class="tag t-learn">Learning</span></td><td><button class="btn alt" data-toast="Nudge sent to Teresa: a 5-minute walkthrough of the shop schedule view.">Send a nudge</button></td></tr>
+      <tr><td>Kim</td><td>Front desk</td><td>5 of 5</td><td>22 approved, 0 edited</td><td><span class="tag t-watch">Check review</span></td><td><button class="btn alt" data-toast="Coaching note queued for Kim: read each draft before approving.">Coach</button></td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<div class="mask" id="mask"></div>
+<div class="tourbox" id="tourbox"><div class="n" id="tn"></div><h4 id="th"></h4><p id="tp"></p>
+  <div class="acts"><button class="btn alt" id="tskip">Skip</button><button class="btn" id="tnext">Next</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function view(v) {
+    $$("nav button[data-v]").forEach(function (b) { b.classList.toggle("on", b.dataset.v === v); });
+    $$(".view").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
+  }
+  $$("nav button[data-v]").forEach(function (b) { b.addEventListener("click", function () { view(b.dataset.v); }); });
+
+  $$("#roleSwitch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("#roleSwitch button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      document.body.className = b.dataset.role;
+    });
+  });
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("on"); }, 2600);
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-toast],[data-draft],[data-approve],[data-goto-draft],.info");
+    if (!el) return;
+    if (el.classList.contains("info")) { el.classList.toggle("open"); return; }
+    if (el.dataset.toast) { toast(el.dataset.toast); if (/Quotes tab/.test(el.dataset.toast)) setTimeout(function () { view("quotes"); }, 900); }
+    if (el.dataset.draft) document.getElementById(el.dataset.draft).classList.toggle("on");
+    if (el.dataset.gotoDraft) { view("brief"); document.getElementById(el.dataset.gotoDraft).classList.add("on"); document.getElementById(el.dataset.gotoDraft).scrollIntoView({ behavior: "smooth", block: "center" }); }
+    if (el.dataset.approve) { document.getElementById(el.dataset.approve).classList.remove("on"); toast("Approved by Dana and sent. Logged with time and approver."); }
+  });
+
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  $("#calc").addEventListener("click", function () {
+    var mat = +$("#mat").value, wt = +$("#wt").value || 0, hrs = +$("#hrs").value || 0, fin = +$("#fin").value;
+    var material = mat * wt, labor = 95 * hrs, cost = material + labor + fin, total = cost * 1.22;
+    $("#out").innerHTML = "Material " + money(material) + " + labor " + money(labor) + " + finish " + money(fin) +
+      " = cost " + money(cost) + ". With 22% margin: <b>" + money(total) + "</b> <span class='src code'>Calculated by code</span>";
+  });
+  $("#calc").click();
+
+  var steps = [
+    { v: "brief", el: "#kpis", h: "One screen every morning", p: "Numbers from five systems, each with its source. No more adding it up by hand." },
+    { v: "brief", el: "#today", h: "Code flags, AI drafts, you approve", p: "Dates and numbers are flagged by code. Replies are drafted by AI and wait for a person." },
+    { v: "brief", el: "#nudge", h: "Reminders that build the habit", p: "The Hub prompts each person toward the next small step. That is how adoption sticks." },
+    { v: "quotes", el: "#builder", h: "Quotes from your rate sheet", p: "Code does the math. Same inputs, same price, every time." },
+    { v: "team", el: "#people", h: "The champion's view", p: "Who is using it, who is still learning, and who is approving without reading. The champion acts on it." }
+  ];
+  var k = -1, cur = null;
+  function place() {
+    var s = steps[k], el = $(s.el), box = $("#tourbox");
+    if (cur) cur.classList.remove("hl");
+    cur = el; el.classList.add("hl"); el.scrollIntoView({ block: "center" });
+    var r = el.getBoundingClientRect();
+    var top = Math.min(window.innerHeight - 220, r.bottom + 12), left = Math.min(window.innerWidth - 360, Math.max(12, r.left));
+    box.style.top = top + "px"; box.style.left = left + "px";
+    $("#tn").textContent = "Step " + (k + 1) + " of " + steps.length; $("#th").textContent = s.h; $("#tp").textContent = s.p;
+    $("#tnext").textContent = k === steps.length - 1 ? "Done" : "Next";
+  }
+  function go(n) {
+    if (n >= steps.length) return end();
+    k = n; view(steps[k].v);
+    $("#mask").classList.add("on"); $("#tourbox").classList.add("on");
+    setTimeout(place, 60);
+  }
+  function end() {
+    if (cur) cur.classList.remove("hl");
+    $("#mask").classList.remove("on"); $("#tourbox").classList.remove("on"); view("brief");
+    try { localStorage.setItem("drdata_demo_tour", "1"); } catch (e) {}
+  }
+  $("#tourBtn").addEventListener("click", function () { go(0); });
+  $("#tnext").addEventListener("click", function () { go(k + 1); });
+  $("#tskip").addEventListener("click", end);
+  var seen = false; try { seen = localStorage.getItem("drdata_demo_tour") === "1"; } catch (e) {}
+  if (!seen) setTimeout(function () { go(0); }, 400);
+})();
+</script>
+</body>
+</html>
