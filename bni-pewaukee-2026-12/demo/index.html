@@ -154,7 +154,7 @@
         <div class="acts"><button class="btn alt" data-toast="3 quotes are older than 30 days. Opening the Quotes tab.">Ask it</button></div>
       </div>
       <div class="card" id="week1">
-        <h3>Your first week <button class="info">i<span class="tip">Each role gets a short checklist for the first week. Your champion sees who has finished theirs.</span></button></h3>
+        <h3>Your first week <button class="info">i<span class="tip">Each role gets a short checklist for the first week. Your champion sees which roles have finished theirs.</span></button></h3>
         <ul class="check owner-only">
           <li><input type="checkbox" checked> Read the morning brief</li>
           <li><input type="checkbox" checked> Approve your first AI draft</li>
@@ -300,7 +300,7 @@
     { v: "brief", el: "#today", h: "Code flags, AI drafts, you approve", p: "Dates and numbers are flagged by code. Replies are drafted by AI and wait for a person." },
     { v: "brief", el: "#nudge", h: "Reminders that build the habit", p: "The Hub prompts each person toward the next small step. That is how adoption sticks." },
     { v: "quotes", el: "#builder", h: "Quotes from your rate sheet", p: "Code does the math. Same inputs, same price, every time." },
-    { v: "team", el: "#people", h: "The champion's view", p: "Who is using it, who is still learning, and who is approving without reading. The champion acts on it." }
+    { v: "team", el: "#people", h: "The champion's view", p: "Which roles are using it, which are still learning, and where drafts are approved without reading. The champion acts on it." }
   ];
   var k = -1, cur = null;
   function place() {
