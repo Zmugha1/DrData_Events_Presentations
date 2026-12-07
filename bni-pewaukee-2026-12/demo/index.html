@@ -87,7 +87,8 @@
   .tourbox h4 { color:var(--navy); font-size:16px; margin:4px 0 6px; }
   .tourbox p { font-size:14px; line-height:1.45; }
   .tourbox .acts { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
-  .owner-only, .champ-only { display:none; }
+  .owner-only, .champ-only, .champ-name { display:none; }
+  body.champ .owner-name { display:none; } body.champ .champ-name { display:inline; }
   body.owner .owner-only, body.champ .champ-only { display:block; }
   @media (max-width:900px) { .grid4, .board { grid-template-columns:1fr 1fr; } .grid2, .form, .phase { grid-template-columns:1fr; } }
 </style>
@@ -117,7 +118,7 @@
 
 <!-- MORNING BRIEF -->
 <section class="view on" id="v-brief">
-  <h2>Good morning, Dana</h2>
+  <h2>Good morning, <span class="owner-name">Dana</span><span class="champ-name">Priya</span></h2>
   <div class="muted">Tuesday brief · built at 6:00 am from five systems</div>
 
   <div class="grid4" id="kpis">
@@ -154,7 +155,7 @@
         <div class="acts"><button class="btn alt" data-toast="3 quotes are older than 30 days. Opening the Quotes tab.">Ask it</button></div>
       </div>
       <div class="card" id="week1">
-        <h3>Your first week <button class="info">i<span class="tip">Each role gets a short checklist for the first week. Your champion sees who has finished theirs.</span></button></h3>
+        <h3>Your first week <button class="info">i<span class="tip">Each role gets a short checklist for the first week. Your champion sees which roles have finished theirs.</span></button></h3>
         <ul class="check owner-only">
           <li><input type="checkbox" checked> Read the morning brief</li>
           <li><input type="checkbox" checked> Approve your first AI draft</li>
@@ -234,14 +235,14 @@
     </div>
   </div>
   <div class="card" id="people" style="margin-top:14px">
-    <h3>This week by person <button class="info">i<span class="tip">Zone mode comes from how each person uses the Hub. Learning is expected early. A flag means AI output is being accepted without review.</span></button></h3>
+    <h3>This week by role <button class="info">i<span class="tip">Adoption and Zone mode are reported by role, never by person. Learning is expected early. A flag means AI output in that role is being accepted without review.</span></button></h3>
     <table>
-      <tr><th>Person</th><th>Role</th><th>Days active</th><th>Drafts reviewed</th><th>Zone mode</th><th></th></tr>
-      <tr><td>Dana</td><td>Owner</td><td>5 of 5</td><td>14</td><td><span class="tag t-zone">In Zone</span></td><td></td></tr>
-      <tr><td>Luis</td><td>Estimator</td><td>5 of 5</td><td>9</td><td><span class="tag t-zone">In Zone</span></td><td></td></tr>
-      <tr><td>Mark</td><td>Sales</td><td>4 of 5</td><td>11</td><td><span class="tag t-learn">Learning</span></td><td></td></tr>
-      <tr><td>Teresa</td><td>Shop foreman</td><td>1 of 5</td><td>0</td><td><span class="tag t-learn">Learning</span></td><td><button class="btn alt" data-toast="Nudge sent to Teresa: a 5-minute walkthrough of the shop schedule view.">Send a nudge</button></td></tr>
-      <tr><td>Kim</td><td>Front desk</td><td>5 of 5</td><td>22 approved, 0 edited</td><td><span class="tag t-watch">Check review</span></td><td><button class="btn alt" data-toast="Coaching note queued for Kim: read each draft before approving.">Coach</button></td></tr>
+      <tr><th>Role</th><th>People</th><th>Active daily</th><th>Drafts reviewed</th><th>Zone mix</th><th></th></tr>
+      <tr><td>Owner</td><td>1</td><td>100%</td><td>14</td><td><span class="tag t-zone">In Zone</span></td><td></td></tr>
+      <tr><td>Estimating</td><td>3</td><td>100%</td><td>27</td><td><span class="tag t-zone">In Zone</span></td><td></td></tr>
+      <tr><td>Sales</td><td>4</td><td>80%</td><td>31</td><td><span class="tag t-learn">Mostly learning</span></td><td></td></tr>
+      <tr><td>Shop floor</td><td>15</td><td>25%</td><td>0</td><td><span class="tag t-learn">Learning</span></td><td><button class="btn alt" data-toast="Role nudge scheduled: a 5-minute shop schedule walkthrough at Thursday's huddle.">Plan a huddle</button></td></tr>
+      <tr><td>Front desk</td><td>2</td><td>100%</td><td>40 approved, 1 edited</td><td><span class="tag t-watch">Check review</span></td><td><button class="btn alt" data-toast="Coaching session queued for the front desk role: read each draft before approving.">Coach the role</button></td></tr>
     </table>
   </div>
 </section>
@@ -300,7 +301,7 @@
     { v: "brief", el: "#today", h: "Code flags, AI drafts, you approve", p: "Dates and numbers are flagged by code. Replies are drafted by AI and wait for a person." },
     { v: "brief", el: "#nudge", h: "Reminders that build the habit", p: "The Hub prompts each person toward the next small step. That is how adoption sticks." },
     { v: "quotes", el: "#builder", h: "Quotes from your rate sheet", p: "Code does the math. Same inputs, same price, every time." },
-    { v: "team", el: "#people", h: "The champion's view", p: "Who is using it, who is still learning, and who is approving without reading. The champion acts on it." }
+    { v: "team", el: "#people", h: "The champion's view", p: "Which roles are using it, which are still learning, and where drafts are approved without reading. The champion acts on it." }
   ];
   var k = -1, cur = null;
   function place() {
