@@ -87,7 +87,8 @@
   .tourbox h4 { color:var(--navy); font-size:16px; margin:4px 0 6px; }
   .tourbox p { font-size:14px; line-height:1.45; }
   .tourbox .acts { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
-  .owner-only, .champ-only { display:none; }
+  .owner-only, .champ-only, .champ-name { display:none; }
+  body.champ .owner-name { display:none; } body.champ .champ-name { display:inline; }
   body.owner .owner-only, body.champ .champ-only { display:block; }
   @media (max-width:900px) { .grid4, .board { grid-template-columns:1fr 1fr; } .grid2, .form, .phase { grid-template-columns:1fr; } }
 </style>
@@ -117,7 +118,7 @@
 
 <!-- MORNING BRIEF -->
 <section class="view on" id="v-brief">
-  <h2>Good morning, Dana</h2>
+  <h2>Good morning, <span class="owner-name">Dana</span><span class="champ-name">Priya</span></h2>
   <div class="muted">Tuesday brief · built at 6:00 am from five systems</div>
 
   <div class="grid4" id="kpis">
