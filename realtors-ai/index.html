@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI for Realtors | Dr. Data Decision Intelligence</title>
+<style>
+  :root { --navy:#2D4459; --teal:#3BBFBF; --coral:#F05F57; --cream:#FEFAF5; --slate:#7A8F95; --ink:#1A1A1A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--navy); font-family:Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); }
+  .deck { position:absolute; left:50%; top:50%; width:1600px; height:900px; transform-origin:center center; overflow:hidden; background:var(--cream); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  section { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:56px 110px 100px; background:var(--cream); }
+  section.on { display:flex; }
+  section.dark { background:var(--navy); color:var(--cream); }
+  h1 { font-size:84px; line-height:1.05; color:var(--navy); font-weight:800; }
+  h2 { font-size:52px; line-height:1.12; color:var(--navy); font-weight:800; margin-bottom:30px; }
+  .dark h1, .dark h2 { color:var(--cream); }
+  p, li { font-size:26px; line-height:1.45; }
+  .kicker { text-transform:uppercase; letter-spacing:.12em; font-size:18px; color:var(--teal); font-weight:700; margin-bottom:18px; }
+  .sub { color:var(--slate); margin-top:22px; font-size:28px; }
+  .dark .sub { color:#c9d3d6; }
+  .tags { margin-top:44px; display:flex; gap:18px; flex-wrap:wrap; }
+  .tags span { border:2px solid var(--teal); color:var(--teal); border-radius:999px; padding:10px 22px; font-size:22px; font-weight:700; }
+  .big { font-size:60px; line-height:1.2; font-weight:800; max-width:1300px; }
+  .dark .big { color:var(--cream); }
+  .big em { font-style:normal; color:var(--teal); }
+  .hands { margin-top:40px; font-size:30px; color:#c9d3d6; }
+  .tasks { display:grid; grid-template-columns:repeat(5,1fr); gap:18px; }
+  .task { background:#fff; border:1px solid #e6e1d8; border-top:8px solid var(--teal); border-radius:14px; padding:24px 20px; min-height:230px; display:flex; flex-direction:column; justify-content:space-between; }
+  .task h3 { font-size:26px; color:var(--navy); line-height:1.2; }
+  .task .hrs { font-size:20px; color:var(--slate); border-top:2px dashed #d9d4ca; padding-top:12px; }
+  .line { margin-top:30px; font-size:32px; font-weight:800; color:var(--navy); }
+  .dark .line { color:var(--teal); }
+  .qs2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:34px; }
+  .qbox { background:var(--navy); color:var(--cream); border-radius:16px; padding:26px 30px; font-size:34px; font-weight:800; line-height:1.25; }
+  .qbox span { display:block; font-size:18px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
+  .paths { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .path { background:#fff; border:1px solid #e6e1d8; border-radius:14px; padding:22px 26px; }
+  .path h3 { font-size:24px; color:var(--navy); margin-bottom:14px; }
+  .flow { display:flex; align-items:center; gap:10px; }
+  .node { flex:1; border-radius:10px; padding:14px 10px; text-align:center; font-size:19px; font-weight:700; background:#e9eef0; color:var(--navy); }
+  .node.out { background:#fde3e1; color:#8a2a24; }
+  .node.in { background:#d8f3f3; color:var(--navy); }
+  .arrow { font-size:26px; color:var(--slate); }
+  .fence { margin-top:14px; border:3px dashed var(--teal); border-radius:12px; padding:10px; }
+  .fence .lbl { font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); font-weight:800; margin-bottom:8px; }
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .card { background:#fff; border-radius:16px; padding:30px 34px; border-top:10px solid var(--slate); }
+  .card.priv { border-top-color:var(--teal); }
+  .card h3 { font-size:36px; color:var(--navy); margin-bottom:16px; }
+  .card li { font-size:25px; margin:.4em 0 .4em 1.1em; }
+  .src { margin-top:18px; font-size:16px; color:var(--slate); }
+  .demo { display:grid; grid-template-columns:0.9fr 1.1fr; gap:26px; align-items:stretch; }
+  .pane { background:#fff; border:1px solid #e6e1d8; border-radius:14px; padding:22px 26px; }
+  .pane .lbl { font-size:15px; letter-spacing:.12em; text-transform:uppercase; color:var(--slate); font-weight:800; margin-bottom:10px; }
+  .pane li { font-size:22px; margin:.25em 0 .25em 1.1em; }
+  .pane p { font-size:22px; line-height:1.5; }
+  .pane.draft { border-left:8px solid var(--teal); }
+  .stamp { display:inline-block; margin-top:14px; background:var(--navy); color:var(--cream); border-radius:8px; padding:6px 14px; font-size:17px; font-weight:700; }
+  .note { margin-top:20px; font-size:20px; color:var(--slate); }
+  .zones { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .zone { background:#fff; border-radius:14px; padding:20px 20px; border-left:8px solid var(--teal); }
+  .zone h3 { font-size:28px; color:var(--navy); margin-bottom:6px; }
+  .zone p { font-size:20px; line-height:1.4; }
+  .zrow { display:grid; grid-template-columns:1fr 300px; gap:40px; align-items:center; }
+  .qr { width:280px; height:280px; background:#fff; padding:14px; border-radius:14px; }
+  .qrcap { margin-top:10px; font-size:17px; color:var(--slate); text-align:center; }
+  .dark .qrcap { color:#c9d3d6; }
+  .keep { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .keep div { background:#36506a; border-top:8px solid var(--teal); color:var(--cream); border-radius:16px; padding:34px 28px; font-size:34px; font-weight:800; text-align:center; }
+  .steps3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .s3 { background:#fff; border:1px solid #e6e1d8; border-radius:16px; padding:28px 28px; }
+  .s3 .k { font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-weight:800; }
+  .s3 h3 { font-size:32px; color:var(--navy); margin:10px 0 14px; line-height:1.15; }
+  .s3 p { font-size:22px; }
+  .book { display:grid; grid-template-columns:360px 1fr; gap:60px; align-items:center; }
+  .cover { background:var(--navy); color:var(--cream); border-radius:10px; height:480px; padding:40px 34px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:12px 12px 0 var(--teal); }
+  .cover .t { font-size:46px; font-weight:800; line-height:1.08; }
+  .cover .t span { color:var(--teal); display:block; }
+  .cover .by { font-size:18px; color:#c9d3d6; }
+  .askrow { display:grid; grid-template-columns:1fr 320px; gap:50px; align-items:center; }
+  .tag2 { font-size:30px; color:var(--teal); font-weight:800; margin-top:16px; }
+  .city { margin-top:26px; font-size:22px; color:#c9d3d6; letter-spacing:.06em; }
+  ol.srcs li { font-size:20px; margin:.5em 0 .5em 1.4em; }
+  .brand { position:absolute; left:110px; bottom:26px; display:flex; align-items:center; gap:10px; font-size:14px; color:var(--slate); z-index:2; }
+  .brand img { height:34px; }
+  .count { position:absolute; right:40px; bottom:30px; font-size:14px; color:var(--slate); z-index:2; }
+  .notes { display:none; position:fixed; left:0; right:0; bottom:0; max-height:34vh; overflow:auto; background:#111; color:#eee; padding:1em 2em; font-size:15px; line-height:1.5; z-index:10; white-space:pre-line; }
+  .notes.show { display:block; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1. TITLE -->
+<section class="dark" data-notes="0:00 to 1:00.
+Welcome. I am Dr. Zubia Mughal, Dr. Data Decision Intelligence.
+Tonight is thirty minutes. Two live examples. One quiz on the phone. Then questions.
+Our rule for every system we build: data first, decisions second, AI third.">
+  <div class="kicker">Dr. Data Decision Intelligence</div>
+  <h1>AI for Realtors</h1>
+  <p class="sub">Faster listings. Safer client data.</p>
+  <div class="tags"><span>Data first. Decisions second. AI third.</span><span>Own your AI. Don't rent it.</span></div>
+</section>
+
+<!-- 2. HOOK -->
+<section class="dark" data-notes="1:00 to 3:00.
+Read the question. Pause.
+Ask for a show of hands: who has pasted client details into an AI tool? A name, an address, a pre-approval letter, an offer.
+No judgment. These tools are fast and they help. The question is where the data goes next, and who decides that.">
+  <div class="kicker">One question</div>
+  <div class="big">A client's pre-approval letter goes into a chatbot. <em>Where does it go next?</em></div>
+  <div class="hands">Show of hands: who has pasted client details into an AI tool?</div>
+</section>
+
+<!-- 3. WEEKLY GRIND -->
+<section data-notes="3:00 to 5:00.
+These five come up every week.
+Ask the room: how many hours a week on each? Write two or three answers on the flip chart.
+We use the room's numbers. We do not quote an outside figure.">
+  <div class="kicker">The weekly grind</div>
+  <h2>Five tasks. Every week.</h2>
+  <div class="tasks">
+    <div class="task"><h3>Listing descriptions</h3><div class="hrs">Hours a week: ___</div></div>
+    <div class="task"><h3>Market analysis prep</h3><div class="hrs">Hours a week: ___</div></div>
+    <div class="task"><h3>Follow-up emails</h3><div class="hrs">Hours a week: ___</div></div>
+    <div class="task"><h3>Showing feedback</h3><div class="hrs">Hours a week: ___</div></div>
+    <div class="task"><h3>Transaction deadlines</h3><div class="hrs">Hours a week: ___</div></div>
+  </div>
+  <div class="line">The room sets the numbers.</div>
+</section>
+
+<!-- 4. TWO QUESTIONS -->
+<section data-notes="5:00 to 8:00.
+Two questions to ask any AI tool, any app, any CRM with AI built in.
+One: where is the data stored?
+Two: is it public AI or private AI?
+Walk the two paths. On the public path, client data leaves the office and lives on the vendor's servers under the vendor's terms.
+On the private path, it stays inside a line the brokerage controls: a machine in the office or a private server.">
+  <div class="kicker">Ask every AI tool</div>
+  <div class="qs2">
+    <div class="qbox"><span>Question 1</span>Where is the data stored?</div>
+    <div class="qbox"><span>Question 2</span>Public AI or private AI?</div>
+  </div>
+  <div class="paths">
+    <div class="path">
+      <h3>Public path</h3>
+      <div class="flow"><div class="node">Agent</div><div class="arrow">&#8594;</div><div class="node">AI website</div><div class="arrow">&#8594;</div><div class="node out">Vendor servers</div></div>
+      <p class="note">Rules set by the vendor's plan and terms.</p>
+    </div>
+    <div class="path">
+      <h3>Private path</h3>
+      <div class="fence"><div class="lbl">Brokerage controls this line</div>
+        <div class="flow"><div class="node">Agent</div><div class="arrow">&#8594;</div><div class="node in">Private AI</div><div class="arrow">&#8594;</div><div class="node in">Brokerage data</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PUBLIC VS PRIVATE -->
+<section data-notes="8:00 to 10:00.
+Plain words. Public AI is fast and cheap. It is a fine tool for work with no client details in it.
+Terms differ by plan. For example, OpenAI's personal plans can use chats to improve the model unless the setting is turned off. Its business plans do not train on customer inputs by default. Read the terms of the plan in use. Source on the last slide.
+Private AI runs on a machine or a private server the brokerage controls. Client data stays inside.">
+  <div class="kicker">Plain words</div>
+  <h2>Public and private</h2>
+  <div class="cmp">
+    <div class="card"><h3>Public AI</h3><ul>
+      <li>Fast and cheap</li>
+      <li>Client data leaves the office</li>
+      <li>The vendor's terms apply, and they differ by plan</li>
+      <li>Read the terms of the plan in use</li>
+    </ul></div>
+    <div class="card priv"><h3>Private AI</h3><ul>
+      <li>Runs on a machine or private server</li>
+      <li>The brokerage controls it</li>
+      <li>Client data stays inside</li>
+      <li>Every draft waits for the agent</li>
+    </ul></div>
+  </div>
+  <p class="src">Source: OpenAI Help Center, data controls by plan. Full reference on the sources slide.</p>
+</section>
+
+<!-- 6. DEMO 1 -->
+<section data-notes="10:00 to 14:00.
+If the live demo is ready, switch to it now. If not, walk this sample.
+Property facts in. A listing description out, in the agent's voice.
+The agent reads every draft. Check the facts and check fair housing language before anything is posted. AI drafts. The agent decides.
+Made-up property. No real address, no real client.">
+  <div class="kicker">Example 1 · made-up property</div>
+  <h2>Property facts in. Listing draft out.</h2>
+  <div class="demo">
+    <div class="pane"><div class="lbl">Facts the agent enters</div><ul>
+      <li>3 bed, 2 bath ranch</li>
+      <li>1,650 sq ft, finished basement</li>
+      <li>Kitchen updated 2024</li>
+      <li>2-car garage, fenced yard</li>
+      <li>Two blocks from a park</li>
+    </ul></div>
+    <div class="pane draft"><div class="lbl">Draft in the agent's voice</div>
+      <p>Single-level living with room to grow. This 3 bed, 2 bath ranch pairs a kitchen updated in 2024 with a finished basement for a home office or guest space. The fenced yard and 2-car garage handle daily life, and the park is a two-block walk.</p>
+      <div class="stamp">Draft. Agent approves before posting.</div>
+    </div>
+  </div>
+  <p class="note">The agent checks facts and fair housing language on every draft.</p>
+</section>
+
+<!-- 7. DEMO 2 -->
+<section data-notes="14:00 to 17:00.
+Showing notes in. Follow-up emails drafted, one per buyer.
+Nothing sends on its own. The agent reads, edits and sends each one.
+That is the pattern for every task tonight: AI drafts, the agent decides.">
+  <div class="kicker">Example 2 · made-up showings</div>
+  <h2>Showing notes in. Follow-ups drafted.</h2>
+  <div class="demo">
+    <div class="pane"><div class="lbl">Notes after Saturday showings</div><ul>
+      <li>Buyer A: loved the yard, worried about the roof age</li>
+      <li>Buyer B: wants a second look with a contractor</li>
+      <li>Buyer C: price too high, likes the street</li>
+    </ul></div>
+    <div class="pane draft"><div class="lbl">Draft for Buyer B</div>
+      <p>Thanks for touring the ranch on Saturday. A second look with a contractor makes sense. I can set that up for Tuesday or Wednesday evening. Which works better?</p>
+      <div class="stamp">Draft. Agent edits and sends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FIND YOUR ZONE -->
+<section data-notes="17:00 to 20:00.
+Phones out. Scan the code. Twelve questions, about three minutes.
+While they take it, explain the four Zones.
+Below: routine work with a rule you can explain step by step. Automate it.
+Inside: work the agent owns. AI gathers and drafts, the agent makes the call.
+Above: work past current skills. Bring in a specialist.
+Oscillating: a skill you are still learning.
+Ask two or three people to share their Zone.">
+  <div class="kicker">Find Your Zone · 3 minutes</div>
+  <div class="zrow">
+    <div>
+      <h2>Where does AI fit in the work?</h2>
+      <div class="zones">
+        <div class="zone"><h3>Below</h3><p>Routine, with a stated rule. Automate it.</p></div>
+        <div class="zone"><h3>Inside</h3><p>AI assists. The agent decides.</p></div>
+        <div class="zone"><h3>Above</h3><p>Past current skills. Bring in a specialist.</p></div>
+        <div class="zone"><h3>Oscillating</h3><p>Still learning the skill.</p></div>
+      </div>
+    </div>
+    <div><div class="qr" id="qr-zone"></div><div class="qrcap">drdatadecisionintelligence.com/find-your-zone</div></div>
+  </div>
+</section>
+
+<!-- 9. WHAT STAYS -->
+<section class="dark" data-notes="20:00 to 22:00.
+Three things stay with the agent. Pricing judgment. Negotiation. Relationships.
+AI takes the drafting. The agent keeps the judgment.">
+  <div class="kicker">What stays with the agent</div>
+  <div class="keep"><div>Pricing judgment</div><div>Negotiation</div><div>Relationships</div></div>
+  <div class="line">AI drafts. The agent decides.</div>
+</section>
+
+<!-- 10. THREE WAYS TO START -->
+<section data-notes="22:00 to 25:00.
+Three ways to start.
+Free, tomorrow: check the terms of the AI tools already in use. Strip client names and addresses before pasting anything.
+Next step: the hands-on workshop. Bring a laptop. We set up a private AI tool together.
+Full option: a private system for the brokerage, built on its own data and rules.
+Date and price for the hands-on workshop: announce in the room if confirmed.">
+  <div class="kicker">Three ways to start</div>
+  <div class="steps3">
+    <div class="s3"><div class="k">Free · tomorrow</div><h3>Check the terms</h3><p>Read the terms of the AI tools already in use. Strip client names and addresses before pasting anything.</p></div>
+    <div class="s3"><div class="k">Next step</div><h3>Hands-on workshop</h3><p>Bring a laptop. Set up a private AI tool together, in a small group.</p></div>
+    <div class="s3"><div class="k">Full option</div><h3>Private system for the brokerage</h3><p>Built on the brokerage's own data and rules. Every draft waits for the agent.</p></div>
+  </div>
+</section>
+
+<!-- 11. THE BOOK -->
+<section data-notes="25:00 to 27:00.
+The book. Own Your AI. Don't Rent It.
+Part One is free for everyone who signs up tonight.
+It covers the same questions in more depth: where the data lives, who controls it, and how to start.">
+  <div class="book">
+    <div class="cover"><div class="t">Own Your AI. <span>Don't Rent It.</span></div><div class="by">Dr. Zubia Mughal · Data first. Decisions second. AI third.</div></div>
+    <div>
+      <div class="kicker">The book</div>
+      <h2>Part One, free for everyone who signs up tonight.</h2>
+      <p>Where the data lives. Who controls it. How to start.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12. THE ASK -->
+<section class="dark" data-notes="27:00 to 30:00, then questions.
+The ask: scan the code and book a twenty-minute call. We look at one task in the brokerage and where its data goes.
+Marcos takes objections in the Q&amp;A, such as: we already have a CRM.
+Close with the taglines.">
+  <div class="askrow">
+    <div>
+      <div class="kicker">One next step</div>
+      <h1>Book a 20-minute call.</h1>
+      <p class="sub">One task. Where its data goes. What AI should do with it.</p>
+      <div class="tag2">We help you make dollars with your data.</div>
+      <div class="city">Milwaukee. Nationwide. International.</div>
+    </div>
+    <div><div class="qr" id="qr-book"></div><div class="qrcap">Scan to book</div></div>
+  </div>
+</section>
+
+<!-- 13. SOURCES -->
+<section data-notes="Backup slide. Show only if asked.">
+  <h2>Sources</h2>
+  <ol class="srcs">
+    <li>OpenAI Help Center, "What if I want to keep my history on but disable model training?": personal Free, Plus and Pro plans share data for training by default with an opt-out; Business, Enterprise, Edu and API are not used for training by default. help.openai.com/en/articles/8983130</li>
+    <li>OpenAI Help Center, "How your data is used to improve model performance." help.openai.com/en/articles/5722486</li>
+    <li>Both examples use made-up properties and buyers. No real client data.</li>
+  </ol>
+</section>
+
+<div class="brand"><img src="../live/mascot.png" alt="Dr. Data">Dr. Data Decision Intelligence</div>
+<div class="count" id="count"></div>
+</div>
+<div class="notes" id="notes"></div>
+
+<script src="../live/qrcode.js"></script>
+<script>
+(function () {
+  function draw(id, url) {
+    var el = document.getElementById(id);
+    try {
+      var qr = qrcode(0, "M"); qr.addData(url); qr.make();
+      var n = qr.getModuleCount(), m = 2, size = n + m * 2, d = "";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+      el.innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" width="100%" height="100%"><path d="' + d + '" fill="#1A1A1A"/></svg>';
+    } catch (err) { el.textContent = url; el.style.fontSize = "14px"; }
+  }
+  draw("qr-zone", "https://drdatadecisionintelligence.com/find-your-zone");
+  draw("qr-book", "https://calendar.app.google/fMyQVRXz3Q2C4yxcA");
+})();
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll("section"));
+  var i = 0, notes = document.getElementById("notes"), count = document.getElementById("count");
+  var deck = document.getElementById("deck");
+  function fit() {
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit); fit();
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    count.textContent = (i + 1) + " / " + slides.length;
+    notes.textContent = slides[i].getAttribute("data-notes") || "";
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") show(i + 1);
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") show(i - 1);
+    else if (e.key === "n" || e.key === "N") notes.classList.toggle("show");
+  });
+  deck.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    if (e.clientX > window.innerWidth / 2) show(i + 1); else show(i - 1);
+  });
+  show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+})();
+</script>
+</body>
+</html>
