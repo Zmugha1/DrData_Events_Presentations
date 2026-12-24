@@ -43,6 +43,9 @@
   footer { padding:24px; font-size:13px; color:var(--slate); text-align:center; }
   .hidden { display:none; }
   @media (max-width:760px) { h1 { font-size:30px; } form, .steps { grid-template-columns:1fr; } }
+  table.cal { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; font-size:15px; }
+  table.cal th, table.cal td { text-align:left; padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  table.cal th { border-top:none; color:var(--navy, #2D4459); }
 </style>
 </head>
 <body>
@@ -55,21 +58,27 @@
   <div class="kicker">Own Your AI 2027 Workshops</div>
   <h1>Watch a private AI system built live for one real job in your business.</h1>
   <p>One hour. Bring a laptop. You map your own work, see the system built on your rules, and leave with the first task you could hand to AI.</p>
-  <div class="facts"><div>Starts January 2027</div><div>Twice a month</div><div>Free, online and in person</div><div>Milwaukee area and online</div></div>
+  <div class="facts"><div>Starts January 2027</div><div>Two a month: one live, one on Zoom</div><div>Free</div><div>Live: one industry per room</div></div>
 </div></div>
 
 <section><div class="wrap">
-  <h2>Choose a workshop</h2>
-  <p class="muted">Dates are being set now. Reserve a seat and we email you the date, time and place first.</p>
-  <div class="grid">
-    <div class="card"><h3>Front Desk and Admin AI</h3><div class="who">Any owner-led business, 5 to 50 people</div><p>New inquiries answered in your words. Invoices read into data and checked by a person.</p><button data-pick="Front Desk and Admin AI">Reserve a seat</button></div>
-    <div class="card"><h3>Speed to Lead</h3><div class="who">Real estate, mortgage, insurance, home services, med spas</div><p>Reply to every new lead in minutes, score it, and route it.</p><button data-pick="Speed to Lead">Reserve a seat</button></div>
-    <div class="card"><h3>Quote in Minutes</h3><div class="who">Manufacturers, fabricators, contractors, distributors</div><p>Turn a request into an accurate quote from your own past jobs and rates.</p><button data-pick="Quote in Minutes">Reserve a seat</button></div>
-    <div class="card"><h3>AI for law firms</h3><div class="who">Solo and small-firm attorneys, paralegals</div><p>Intake, document drafts from your own templates, and client updates, with the files kept in the office.</p><button data-pick="AI for law firms">Reserve a seat</button></div>
-    <div class="card"><h3>AI for construction and the trades</h3><div class="who">Builders, remodelers, contractors, estimators</div><p>Bids, supplier pricing and schedule updates to clients.</p><button data-pick="AI for construction and the trades">Reserve a seat</button></div>
-    <div class="card"><h3>AI for healthcare practices</h3><div class="who">Independent clinics, dental, chiropractic, therapy, med spas</div><p>Scheduling, intake and follow-up on a system that keeps data in the practice.</p><button data-pick="AI for healthcare practices">Reserve a seat</button></div>
-    <div class="card"><h3>AI for coaches and consultants</h3><div class="who">Coaches, consultants, fractional executives, trainers</div><p>Session notes, client follow-up, content and scheduling.</p><button data-pick="AI for coaches and consultants">Reserve a seat</button></div>
-  </div>
+  <h2>2027 calendar</h2>
+  <p class="muted">Each month has two free workshops. The live workshop is for one industry only, so everyone in the room shares the same problems, and every live attendee takes home the Find Your Zone workbook. The Zoom workshop runs on one theme and any industry can join. Dates, times and venues are being set now. Reserve a seat and we email you the details first.</p>
+  <div style="overflow-x:auto"><table class="cal">
+      <tr><th>Month</th><th>Live, in person (one industry)</th><th>Zoom (any industry)</th></tr>
+      <tr><td><b>January</b></td><td>Real Estate</td><td>Find Your Zone: where AI helps each person</td></tr>
+      <tr><td><b>February</b></td><td>Construction and Trades</td><td>Front Desk and Admin AI</td></tr>
+      <tr><td><b>March</b></td><td>MSPs and IT Providers</td><td>Speed to Lead</td></tr>
+      <tr><td><b>April</b></td><td>Law Firms</td><td>Crazy AI Bills: AI spend and data class routing</td></tr>
+      <tr><td><b>May</b></td><td>Marketing and SEO Agencies</td><td>An AI Use Policy for a Small Business</td></tr>
+      <tr><td><b>June</b></td><td>Home Services: restoration, cleaning, landscaping, pest</td><td>Quote in Minutes</td></tr>
+      <tr><td><b>July</b></td><td>Real Estate 2: agents, property managers, loan officers</td><td>Before They Retire: capture the expert</td></tr>
+      <tr><td><b>August</b></td><td>Healthcare and Wellness Practices</td><td>Shadow AI, leaks and data safety</td></tr>
+      <tr><td><b>September</b></td><td>MSPs 2: fleet, governance, partner path</td><td>Marketing from Your Own Customer Data</td></tr>
+      <tr><td><b>October</b></td><td>Financial Professionals: CPAs, bookkeepers, insurance</td><td>Ask Your Business: the Strategy Desk</td></tr>
+      <tr><td><b>November</b></td><td>Construction and Trades 2</td><td>Agents at Work: autonomy levels and governance</td></tr>
+      <tr><td><b>December</b></td><td>Marketing and SEO Agencies 2</td><td>Data to $$: the year's ROI</td></tr>
+  </table></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -91,12 +100,11 @@
     <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
     <div><label for="f-biz">Business</label><input id="f-biz" name="business" autocomplete="organization"></div>
     <div><label for="f-role">Your role</label><input id="f-role" name="role" placeholder="Owner, manager, office lead"></div>
-    <div><label for="f-ws">Workshop</label><select id="f-ws" name="workshop" required>
-      <option value="">Choose one</option>
-      <option>Front Desk and Admin AI</option><option>Speed to Lead</option><option>Quote in Minutes</option>
-      <option>AI for law firms</option><option>AI for construction and the trades</option>
-      <option>AI for healthcare practices</option><option>AI for coaches and consultants</option></select></div>
-    <div><label for="f-fmt">Format</label><select id="f-fmt" name="format"><option>In person</option><option>Online</option><option>Either</option></select></div>
+    <div class="full"><label for="f-ws">Workshop</label><select id="f-ws" name="workshop" required>
+      <option value="">Choose one</option><option>January: Real Estate (live)</option><option>January: Find Your Zone: where AI helps each person (Zoom)</option><option>February: Construction and Trades (live)</option><option>February: Front Desk and Admin AI (Zoom)</option><option>March: MSPs and IT Providers (live)</option><option>March: Speed to Lead (Zoom)</option><option>A later 2027 workshop: email me the calendar</option></select></div>
+    <div><label for="f-ind">Your industry</label><select id="f-ind" name="industry" required>
+      <option value="">Choose one</option><option>Real estate</option><option>Construction and trades</option><option>MSP or IT provider</option><option>Law</option><option>Marketing or SEO agency</option><option>Home services</option><option>Healthcare or wellness</option><option>Financial services</option><option>Other</option></select></div>
+    <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
     <div class="full"><label for="f-ref">Who invited you? (optional)</label><input id="f-ref" name="referred_by" placeholder="Name of the person who sent you"></div>
     <div class="full"><button class="submit" type="submit">Reserve my seat</button>
       <p class="note" style="margin-top:8px">We use your details only to send workshop dates and follow up on your seat. Ask us any time to delete them.</p></div>
