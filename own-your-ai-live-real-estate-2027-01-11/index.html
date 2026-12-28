@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI for Real Estate | Own Your AI Live | Dr. Data</title>
+<style>
+  :root { --navy:#2D4459; --teal:#3BBFBF; --coral:#F05F57; --cream:#FEFAF5; --slate:#7A8F95; --ink:#1A1A1A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; overflow:hidden; background:var(--navy); font-family:Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); }
+  .deck { position:absolute; left:50%; top:50%; width:1600px; height:900px; transform-origin:center center; overflow:hidden; background:var(--cream); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  section { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:60px 110px 100px; background:var(--cream); }
+  section.on { display:flex; }
+  section.dark { background:var(--navy); color:var(--cream); }
+  h1 { font-size:76px; line-height:1.06; color:var(--navy); font-weight:800; }
+  h2 { font-size:44px; line-height:1.15; color:var(--navy); font-weight:800; margin-bottom:28px; }
+  .dark h1, .dark h2 { color:var(--cream); }
+  p, li { font-size:24px; line-height:1.45; }
+  .kicker { text-transform:uppercase; letter-spacing:.12em; font-size:16px; color:var(--teal); font-weight:700; margin-bottom:16px; }
+  .sub { color:var(--slate); margin-top:22px; }
+  .dark .sub { color:#c9d3d6; }
+  .q { font-size:58px; line-height:1.12; font-weight:800; color:var(--navy); max-width:1300px; }
+  .qnum { font-size:20px; font-weight:800; color:var(--teal); letter-spacing:.1em; margin-bottom:14px; }
+  .line { margin-top:26px; font-size:30px; font-weight:800; color:var(--navy); }
+  .src { margin-top:18px; font-size:14px; color:var(--slate); }
+  .step { visibility:hidden; opacity:0; transition:opacity .35s; }
+  .step.shown { visibility:visible; opacity:1; }
+  .row { display:flex; align-items:stretch; gap:18px; }
+  .box { flex:1; background:#fff; border:1px solid #e6e1d8; border-radius:12px; padding:18px 20px; }
+  .box h3 { font-size:22px; color:var(--navy); margin-bottom:8px; }
+  .box p { font-size:19px; line-height:1.4; }
+  .box.warn { border:2px solid var(--coral); }
+  .box.good { border:2px solid var(--teal); }
+  .box.solid { background:var(--navy); color:var(--cream); border-color:var(--navy); }
+  .box.solid h3 { color:var(--cream); }
+  .arrow { align-self:center; font-size:34px; color:var(--teal); font-weight:800; }
+  .center { text-align:center; }
+  .stack { display:flex; flex-direction:column; gap:12px; }
+  .chip { background:#fff; border:1px solid #e6e1d8; border-radius:10px; padding:12px 18px; font-size:21px; font-weight:600; color:var(--navy); text-align:center; }
+  .screen { background:var(--navy); color:var(--cream); border-radius:14px; padding:26px 28px; }
+  .screen h3 { font-size:26px; color:var(--cream); margin-bottom:10px; }
+  .screen p { font-size:19px; color:#dfe7ea; }
+  .btn { display:inline-block; margin-top:18px; background:var(--teal); color:var(--navy); font-weight:800; font-size:20px; padding:12px 22px; border-radius:10px; text-decoration:none; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .col { background:#fff; border-radius:12px; padding:22px 26px; border-top:8px solid var(--teal); }
+  .col.ai { border-top-color:var(--navy); }
+  .col h3 { font-size:26px; color:var(--navy); margin-bottom:6px; }
+  .col .rule { font-size:18px; color:var(--slate); margin-bottom:10px; }
+  .col li { font-size:21px; margin:.25em 0 .25em 1.1em; }
+  .four { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px; }
+  .four div { background:var(--navy); color:var(--cream); border-radius:10px; padding:14px 16px; font-size:19px; font-weight:600; }
+  .cert { background:#fff; border:3px double var(--navy); border-radius:8px; padding:22px 26px; text-align:center; position:relative; }
+  .cert .t { font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); }
+  .cert .n { font-size:30px; font-weight:800; color:var(--navy); margin:6px 0; }
+  .cert .c { font-size:22px; font-weight:800; color:var(--teal); }
+  .cert .s { font-size:13px; color:var(--slate); margin-top:8px; }
+  .sample { position:absolute; top:10px; right:12px; font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--coral); border:2px solid var(--coral); padding:2px 6px; border-radius:4px; }
+  .listen { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:18px 0 6px; }
+  .listen div { background:#36506a; border:1px solid #4a6680; border-radius:10px; padding:16px 18px; font-size:22px; font-weight:600; color:var(--cream); }
+  ol.srcs li { font-size:17px; margin:.45em 0 .45em 1.2em; }
+  .brand { position:absolute; left:110px; bottom:26px; display:flex; align-items:center; gap:10px; font-size:14px; color:var(--slate); z-index:2; }
+  .brand img { height:34px; }
+  .count { position:absolute; right:40px; bottom:30px; font-size:14px; color:var(--slate); z-index:2; }
+  .notes { display:none; position:fixed; left:0; right:0; bottom:0; max-height:34vh; overflow:auto; background:#111; color:#eee; padding:1em 2em; font-size:15px; line-height:1.5; z-index:10; white-space:pre-line; }
+  .notes.show { display:block; }
+  .gap { border:2px solid var(--coral); color:var(--coral); border-radius:8px; padding:2px 10px; font-weight:800; }
+  .steps7 { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; margin-top:26px; }
+  .steps7 div { background:#fff; border:1px solid #e6e1d8; border-radius:10px; padding:14px 12px; font-size:18px; font-weight:600; color:var(--navy); text-align:center; }
+  .steps7 div b { display:block; font-size:28px; color:var(--teal); }
+  .pains { display:grid; grid-template-columns:1fr 1fr; gap:12px 22px; margin-top:20px; }
+  .pains div { background:#fff; border:1px solid #e6e1d8; border-radius:10px; padding:12px 16px; font-size:20px; }
+  .pains div span { display:block; font-size:16px; color:var(--teal); font-weight:700; margin-top:2px; }
+  .bp { display:grid; grid-template-columns:390px 1fr; gap:46px; align-items:center; }
+  .bp img { width:390px; border-radius:6px; box-shadow:0 6px 24px rgba(0,0,0,.18); background:#fff; }
+  .quad { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:6px; width:520px; height:360px; }
+  .dark .four div { background:#36506a; border:1px solid #4a6680; }
+  .quad div { border-radius:10px; padding:16px; font-size:24px; font-weight:800; color:var(--navy); }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1. TITLE -->
+<section class="dark" data-notes="Before 0:00. On screen while people arrive and plug in.
+Point them to the Wi-Fi and the join slide is coming. Nobody needs to do anything yet.">
+  <div class="kicker">Own Your AI Live · Real Estate</div>
+  <h1>Build your own private AI.<br>In this room. In one hour.</h1>
+  <p class="sub">Monday, January 11, 2027 · 3:00 PM · Free</p>
+  <p class="sub">Dr. Zubia Mughal, Ed.D., Dr. Data Decision Intelligence · with Marcos Ramos and Mary Jane Sanchez</p>
+</section>
+
+<!-- 2. OPEN: SHADOW AI -->
+<section data-notes="0:00 to 3:00. Open.
+Show of hands: who on your team used ChatGPT this week? Keep your hand up if you know exactly what they pasted in.
+Click to reveal the numbers. Say plainly: this survey is companies over 500 employees, with IT departments. A real estate office has no IT department.">
+  <div class="kicker">The problem</div>
+  <div class="q">Who on your team used ChatGPT this week? What did they paste in?</div>
+  <div class="step" style="margin-top:34px">
+    <div class="row">
+      <div class="box warn center"><h3 style="font-size:54px">49%</h3><p>of workers use AI tools their employer has not approved</p></div>
+      <div class="box center"><h3 style="font-size:54px">33%</h3><p>shared research or datasets</p></div>
+      <div class="box center"><h3 style="font-size:54px">27%</h3><p>shared employee data</p></div>
+      <div class="box center"><h3 style="font-size:54px">23%</h3><p>shared company financial information</p></div>
+    </div>
+    <div class="line">That is companies with IT departments. Your office has none.</div>
+    <p class="src">Source: BlackFog, research by Sapio Research, November 2025. 2,000 employees in the UK and US at companies with more than 500 employees.</p>
+  </div>
+</section>
+
+<!-- 3. REAL ESTATE PAINS -->
+<section data-notes="3:00 to 5:30.
+Name what every agent in the room lives with. Pause after each line.
+You already have AI. What a small team needs is a few safe, repeatable workflows, set up by someone who knows how. That is today.">
+  <div class="kicker">What it costs you</div>
+  <h2>Three things cost agents deals every week.</h2>
+  <div class="row">
+    <div class="box"><h3>Leads come in faster than you can answer</h3><p>The first agent to reply usually gets the conversation.</p></div>
+    <div class="box"><h3>Follow-up slips</h3><p>A lead goes quiet for a week and someone else picks it up.</p></div>
+    <div class="box"><h3>Calls go to voicemail during showings</h3><p>You are with one buyer while the next one is calling.</p></div>
+  </div>
+  <div class="line">You already have AI. What you need is a few safe, repeatable workflows.</div>
+</section>
+
+<!-- 4. PRIVATE AI -->
+<section class="dark" data-notes="5:30 to 8:00.
+This box runs the AI. Point at it. It is in the room. The internet is about to go off and everything keeps working.
+Every message waits for your approval. Fair housing rules are always on, in every app built today.">
+  <div class="kicker">The answer</div>
+  <h1>Private AI runs on a computer you own.</h1>
+  <div class="four" style="margin-top:34px">
+    <div>Runs on this box, in this room</div>
+    <div>Internet off, still works</div>
+    <div>Every message waits for you</div>
+    <div>Fair housing rules always on</div>
+  </div>
+</section>
+
+<!-- 5. RULES OF THE ROOM + JOIN -->
+<section data-notes="8:00 to 10:00. Rules of the room, then everyone joins.
+Fill in the Wi-Fi name and the box address before the event. The coral boxes are placeholders.
+Sample data only today. Your answers stay on this box. You take your export home. We wipe the box after 30 days.">
+  <div class="kicker">Rules of the room</div>
+  <h2>Join now. Your laptop, our box.</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>1. Connect to the Wi-Fi</h3>
+      <p style="margin-top:8px"><span class="gap">[Wi-Fi name]</span></p>
+      <h3 style="margin-top:22px">2. Open this address</h3>
+      <p style="margin-top:8px"><span class="gap">[box address]</span></p>
+      <h3 style="margin-top:22px">3. Tap your name</h3>
+      <p style="margin-top:8px">Your name and email are already filled in.</p>
+    </div>
+    <div class="col ai">
+      <h3>While you build</h3>
+      <ul style="margin-top:10px">
+        <li>Sample data only. No client data today.</li>
+        <li>Your answers stay on this box.</li>
+        <li>You take your export and blueprint home.</li>
+        <li>The box is wiped after 30 days.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. THE BUILD: 7 TAPS -->
+<section data-notes="10:00 to 12:00. Walk them through what they are about to answer.
+Every answer is a tap. No typing. Skip any number you do not know; a skipped number stays blank, we never guess it.
+Start the clock: 10 minutes.">
+  <div class="kicker">The build · about 10 minutes</div>
+  <h2>Seven screens. All taps. Skip anything you do not know.</h2>
+  <div class="steps7">
+    <div><b>1</b>Your name</div>
+    <div><b>2</b>Your top 3 pains</div>
+    <div><b>3</b>Your numbers</div>
+    <div><b>4</b>Where your data lives</div>
+    <div><b>5</b>Your 90-day goal</div>
+    <div><b>6</b>Your rules</div>
+    <div><b>7</b>Build</div>
+  </div>
+  <div class="line">A skipped number stays blank. We never guess it for you.</div>
+</section>
+
+<!-- 7. PAINS TO MODULES -->
+<section data-notes="12:00 to 22:00. Leave this up while they work. Walk the room.
+Each pain they pick turns on one part of their AI. Their top 3 open first. The other five wait under Add later.">
+  <div class="kicker">Your pains turn on your AI</div>
+  <h2>Pick your top 3. Each one turns on a part of your AI.</h2>
+  <div class="pains">
+    <div>Leads come in faster than I can respond<span>Speed to Lead</span></div>
+    <div>I miss calls and texts during showings<span>Front Desk AI</span></div>
+    <div>I can't tell which leads are serious<span>Lead Intelligence</span></div>
+    <div>Follow-up slips and leads go cold<span>Follow-up Engine</span></div>
+    <div>Listings and posts take hours to write<span>Listing and Content Studio</span></div>
+    <div>Contract deadlines live in my head<span>Deal Deadlines</span></div>
+    <div>I lose touch with past clients<span>Sphere and Referrals</span></div>
+    <div>Clients ask about the market and I scramble<span>Market Brief</span></div>
+  </div>
+</section>
+
+<!-- 8. WATCH IT BUILD -->
+<section class="dark" data-notes="22:00 to 24:00. As builds finish, switch to the presenter view for the room count.
+Point out: code built this in seconds. Every line says which answer it came from. A model only drafts text, and you approve it.">
+  <div class="kicker">Build</div>
+  <h1>Code builds your AI from your answers.</h1>
+  <p class="sub" style="font-size:28px">Every line shows which answer it came from. A model only drafts text, and you approve it.</p>
+  <p class="sub" style="font-size:22px; margin-top:30px">Switch to the presenter view: every AI in the room, live.</p>
+</section>
+
+<!-- 9. TOUR -->
+<section data-notes="24:00 to 34:00. Tour. Everyone opens Speed to Lead.
+Read one drafted reply out loud. Show the score and Why this score. Show the sources line.
+Everyone approves one draft. Then someone presses Redraft live and we watch the queue on the presenter view.
+Point at the Synthetic data label: these leads are invented.">
+  <div class="kicker">Your AI · sample data</div>
+  <h2>Open Speed to Lead. Approve one draft.</h2>
+  <div class="row">
+    <div class="box"><h3>Read the draft</h3><p>Written in your tone, signed with your sign-off.</p></div>
+    <div class="box"><h3>Check the score</h3><p>Tap Why this score. Every point is listed.</p></div>
+    <div class="box"><h3>Check the sources</h3><p>Every fact names the lead or listing it came from.</p></div>
+    <div class="box good"><h3>Approve it</h3><p>Nothing goes out until you press the button.</p></div>
+  </div>
+</section>
+
+<!-- 10. ADOPTION (MARCOS) -->
+<section data-notes="34:00 to 40:00. Marcos leads this section.
+Who on the team runs it, and how to start with one job. Marcos to confirm his three points before the event.">
+  <div class="kicker">Adoption · Marcos Ramos</div>
+  <h2>A tool only helps if someone on the team runs it.</h2>
+  <div class="row">
+    <div class="box"><h3>One champion</h3><p>One person owns it day to day.</p></div>
+    <div class="box"><h3>One job first</h3><p>Start with your first job. Add the next one later.</p></div>
+    <div class="box"><h3>One habit</h3><p>Review drafts at the same time every day.</p></div>
+  </div>
+</section>
+
+<!-- 11. BLUEPRINT -->
+<section data-notes="40:00 to 46:00. Everyone opens Your blueprint.
+Walk the sample: numbers today, every use case ranked, the chart, the first job, revenue at risk with the formula under it.
+Say it plainly: the dollar figure is your own estimate, an upper bound, before splits and costs. Code computed it. AI did not.
+Download the PDF now. It is in your export too.">
+  <div class="kicker">Your blueprint</div>
+  <div class="bp">
+    <img src="sample-blueprint.png" alt="Sample one-page AI blueprint for a fictional agent">
+    <div>
+      <h2>Every use case, ranked from your own numbers.</h2>
+      <ul>
+        <li>Your numbers today, as you tapped them</li>
+        <li>All eight use cases, ranked by value and ease</li>
+        <li>Your first job and what to bring</li>
+        <li>Revenue at risk, with the formula printed</li>
+        <li>Your data readiness and your rules</li>
+      </ul>
+      <p class="src">Sample for a fictional attendee. Built from answers by code.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12. HOW WE SCORE -->
+<section data-notes="46:00 to 48:00.
+Two scores. Value comes from your numbers. Ease comes from where your data lives and how many systems it touches.
+Ties break on the pain you ranked first. A use case without your number is not scored, and the blueprint says so.">
+  <div class="kicker">How the ranking works</div>
+  <div style="display:grid; grid-template-columns:520px 1fr; gap:60px; align-items:center">
+    <div class="quad">
+      <div style="background:#E6F6F6">Plan next</div>
+      <div style="background:var(--teal)">Start now</div>
+      <div style="background:#F1EDE5">Revisit</div>
+      <div style="background:#ECF2F2">Quick add</div>
+    </div>
+    <div>
+      <h2>Value from your numbers. Ease from your data.</h2>
+      <ul>
+        <li>Value: revenue at risk and hours a month</li>
+        <li>Ease: where your data lives, systems touched, your approval</li>
+        <li>Ties break on the pain you ranked first</li>
+        <li>No number, no score. We never guess.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 13. MARKETING (MARY JANE) -->
+<section data-notes="48:00 to 53:00. Mary Jane leads this section.
+What to do with the first win. Mary Jane to confirm her three points before the event.">
+  <div class="kicker">Marketing · Mary Jane Sanchez</div>
+  <h2>Turn your first win into marketing.</h2>
+  <div class="row">
+    <div class="box"><h3>Share the result</h3><p>Faster replies are a story clients want to hear.</p></div>
+    <div class="box"><h3>Ask for the review</h3><p>A happy client, asked the same day.</p></div>
+    <div class="box"><h3>Post every week</h3><p>One listing or market post, drafted for you.</p></div>
+  </div>
+</section>
+
+<!-- 14. CLOSE -->
+<section class="dark" data-notes="53:00 to 60:00. Close.
+The blueprint is a start. In 40 minutes we swap the sample data for yours and confirm the ranking.
+Scan the code to pick a time. Leave with your export.">
+  <div class="kicker">Make it real</div>
+  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:50px; align-items:center">
+    <div>
+      <h1>Book your 40&#8209;minute review.</h1>
+      <p class="sub" style="font-size:28px">We start from your blueprint and swap in your real data.</p>
+    </div>
+    <div style="text-align:center">
+      <div id="qr-book" style="width:300px; height:300px; background:#fff; padding:12px; border-radius:12px; margin:0 auto"></div>
+      <p class="sub" style="margin-top:10px; font-size:18px">Scan the code to pick a time</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15. NEXT -->
+<section data-notes="After the close, on screen while people leave.
+February is construction and the trades. Invite one person who should be in that room.">
+  <div class="kicker">Next in Own Your AI Live</div>
+  <h2>Know someone who should be in the next room?</h2>
+  <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:40px; align-items:center">
+    <div>
+      <div class="stack">
+        <div class="chip" style="text-align:left">February 9 · Construction and Trades</div>
+        <div class="chip" style="text-align:left">March · MSPs and IT Providers</div>
+        <div class="chip" style="text-align:left">Every month on Zoom · any industry</div>
+      </div>
+      <p class="sub">Free · drdataevents.netlify.app/workshops</p>
+    </div>
+    <div style="text-align:center">
+      <div id="qr" style="width:300px; height:300px; background:#fff; padding:12px; border-radius:12px; margin:0 auto"></div>
+      <p class="sub" style="margin-top:10px; font-size:18px">Scan to reserve a seat</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section data-notes="Backup slide. Show only if asked.">
+  <h2>Sources</h2>
+  <ol class="srcs" style="columns:1">
+    <li>BlackFog, "Shadow AI Threat Grows Inside Enterprises," January 27 2026. Research by Sapio Research, November 2025: 2,000 employees, 1,000 UK and 1,000 US, at companies with more than 500 employees. blackfog.com</li>
+    <li>All leads, listings and attendee examples in this session are synthetic. Blueprint figures are computed by code from each attendee's own answers, using range midpoints, and are estimates before splits and costs.</li>
+  </ol>
+</section>
+
+<div class="brand"><img src="../live/mascot.png" alt="Dr. Data">Dr. Data Decision Intelligence</div>
+<div class="count" id="count"></div>
+</div>
+<div class="notes" id="notes"></div>
+<script src="../live/qrcode.js"></script>
+<script>
+(function () {
+  var host = /netlify\.app$/.test(location.hostname) ? location.origin : "https://drdataevents.netlify.app";
+  var BOOK_URL = "https://drdatadecisionintelligence.com/";
+  function draw(id, url) {
+    var el = document.getElementById(id); if (!el) return;
+    try {
+      var qr = qrcode(0, "M"); qr.addData(url); qr.make();
+      var n = qr.getModuleCount(), m = 2, size = n + m * 2, d = "";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+      el.innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" width="100%" height="100%"><path d="' + d + '" fill="#1A1A1A"/></svg>';
+    } catch (err) { el.textContent = url; }
+  }
+  draw("qr", host + "/workshops/");
+  draw("qr-book", BOOK_URL);
+})();
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll("section"));
+  var i = 0, notes = document.getElementById("notes"), count = document.getElementById("count");
+  var deck = document.getElementById("deck");
+  function fit() {
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit); fit();
+  function steps() { return Array.prototype.slice.call(slides[i].querySelectorAll(".step")); }
+  function show(n, revealAll) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    steps().forEach(function (el) { el.classList.toggle("shown", !!revealAll); });
+    count.textContent = (i + 1) + " / " + slides.length;
+    notes.textContent = slides[i].getAttribute("data-notes") || "";
+    location.hash = String(i + 1);
+  }
+  function next() {
+    var hidden = steps().filter(function (el) { return !el.classList.contains("shown"); });
+    if (hidden.length) hidden[0].classList.add("shown"); else show(i + 1);
+  }
+  function prev() {
+    var shown = steps().filter(function (el) { return el.classList.contains("shown"); });
+    if (shown.length) shown[shown.length - 1].classList.remove("shown"); else show(i - 1, true);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") next();
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
+    else if (e.key === "n" || e.key === "N") notes.classList.toggle("show");
+  });
+  deck.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    if (e.clientX > window.innerWidth / 2) next(); else prev();
+  });
+  show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+})();
+</script>
+</body>
+</html>
