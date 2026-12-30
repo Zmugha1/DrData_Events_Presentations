@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Email signature with workshop QR | Dr. Data</title>
+<style>
+  body{margin:0;background:#FEFAF5;font-family:Inter,Arial,sans-serif;color:#1A1A1A}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  h1{color:#2D4459;font-size:28px;margin:0 0 8px}
+  p.lead{color:#444;margin:0 0 24px;line-height:1.5}
+  .card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(45,68,89,.08);margin-bottom:20px}
+  .presets button,.copy{font:inherit;font-weight:700;border-radius:8px;padding:10px 16px;cursor:pointer}
+  .presets button{background:#fff;border:1px solid #2D4459;color:#2D4459;margin:0 8px 8px 0}
+  .presets button.on{background:#2D4459;color:#fff}
+  label{display:block;font-size:13px;font-weight:700;color:#2D4459;margin:12px 0 4px}
+  input{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid #cfd8da;border-radius:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .copy{background:#3BBFBF;border:0;color:#2D4459;margin-top:16px}
+  .ok{color:#2D4459;font-weight:700;margin-left:10px}
+  ol{line-height:1.7;padding-left:20px}
+  .preview{border:1px dashed #cfd8da;border-radius:10px;padding:18px;background:#fff;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Email signature with the workshop QR code</h1>
+  <p class="lead">Pick your name, check the details, click <b>Copy signature</b>, then paste it into your email signature settings. The QR code opens the Own Your AI 2027 signup page.</p>
+
+  <div class="card presets">
+    <button type="button" data-p="zubia" class="on">Zubia</button>
+    <button type="button" data-p="marcos">Marcos</button>
+    <button type="button" data-p="mj">Mary Jane</button>
+    <div class="grid">
+      <div><label for="n">Name</label><input id="n"></div>
+      <div><label for="t">Title</label><input id="t"></div>
+      <div><label for="c">Company</label><input id="c"></div>
+      <div><label for="w">Website</label><input id="w"></div>
+      <div><label for="e">Email</label><input id="e"></div>
+      <div><label for="ph">Phone (optional)</label><input id="ph"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p style="margin:0 0 10px;font-weight:700;color:#2D4459">Preview</p>
+    <div class="preview" id="sig"></div>
+    <button type="button" class="copy" id="copy">Copy signature</button><span class="ok" id="ok"></span>
+  </div>
+
+  <div class="card">
+    <p style="margin:0 0 6px;font-weight:700;color:#2D4459">Add it to Gmail</p>
+    <ol>
+      <li>In Gmail, click the gear, then <b>See all settings</b>.</li>
+      <li>On the <b>General</b> tab, scroll to <b>Signature</b> and click <b>Create new</b>.</li>
+      <li>Paste with Ctrl+V (Cmd+V on a Mac). The QR code and links come with it.</li>
+      <li>Under <b>Signature defaults</b>, choose it for new emails and replies, then <b>Save changes</b> at the bottom.</li>
+    </ol>
+    <p style="margin:12px 0 6px;font-weight:700;color:#2D4459">Outlook</p>
+    <ol>
+      <li><b>Settings</b>, then <b>Mail</b>, then <b>Compose and reply</b> (or File, Options, Mail, Signatures on desktop).</li>
+      <li>Create a new signature, paste, and save.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+const QR = 'https://drdataevents.netlify.app/workshops/qr-workshops.png';
+const SIGNUP = 'https://drdataevents.netlify.app/workshops/?utm_source=email_signature';
+const PRESETS = {
+  zubia: { n: 'Dr. Zubia Mughal, Ed.D.', t: 'Founder and Principal Intelligence Architect', c: 'Dr. Data Decision Intelligence LLC', w: 'drdatadecisionintelligence.com', e: 'zubiam@drdatadecisionintelligence.com', ph: '' },
+  marcos: { n: 'Marcos Ramos', t: 'AI Adoption Partner', c: 'Dr. Data Decision Intelligence', w: 'drdatadecisionintelligence.com', e: 'mramos3135@gmail.com', ph: '' },
+  mj: { n: 'Mary Jane Sanchez', t: 'Workshop Partner, Own Your AI 2027', c: 'Wurkhub', w: 'drdatadecisionintelligence.com', e: 'maryjane@wurkhub.com', ph: '' },
+};
+const ids = ['n','t','c','w','e','ph'];
+const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function render() {
+  const v = Object.fromEntries(ids.map((k) => [k, document.getElementById(k).value.trim()]));
+  const site = v.w ? `<a href="https://${esc(v.w.replace(/^https?:\/\//,''))}" style="color:#3BBFBF;text-decoration:none">${esc(v.w.replace(/^https?:\/\//,''))}</a>` : '';
+  const contact = [v.e ? `<a href="mailto:${esc(v.e)}" style="color:#2D4459;text-decoration:none">${esc(v.e)}</a>` : '', v.ph ? esc(v.ph) : '', site].filter(Boolean).join(' &nbsp;|&nbsp; ');
+  document.getElementById('sig').innerHTML =
+`<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#1A1A1A;font-size:13px;line-height:1.45">
+<tr><td style="padding:0 0 8px 0">
+<div style="font-size:15px;font-weight:bold;color:#2D4459">${esc(v.n)}</div>
+<div style="color:#444">${esc(v.t)}${v.t && v.c ? ', ' : ''}${esc(v.c)}</div>
+<div>${contact}</div>
+</td></tr>
+<tr><td style="border-top:2px solid #3BBFBF;padding:10px 0 0 0">
+<table cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="padding:0 12px 0 0;vertical-align:middle"><a href="${SIGNUP}"><img src="${QR}" width="84" height="84" alt="Scan to reserve a seat" style="display:block;border:0"></a></td>
+<td style="vertical-align:middle">
+<div style="font-size:11px;font-weight:bold;letter-spacing:1px;color:#3BBFBF">FREE WORKSHOP · OWN YOUR AI 2027</div>
+<div style="font-size:14px;font-weight:bold;color:#2D4459">Build your own private AI in one hour.</div>
+<div style="color:#444">Live and on Zoom. One industry a month.</div>
+<div style="padding-top:4px"><a href="${SIGNUP}" style="color:#ffffff;background:#2D4459;text-decoration:none;font-weight:bold;padding:5px 10px;border-radius:5px;display:inline-block">Reserve my seat</a></div>
+</td></tr></table>
+</td></tr></table>`;
+}
+
+function load(p) {
+  ids.forEach((k) => { document.getElementById(k).value = PRESETS[p][k]; });
+  document.querySelectorAll('.presets button').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
+  render();
+}
+document.querySelectorAll('.presets button').forEach((b) => b.addEventListener('click', () => load(b.dataset.p)));
+ids.forEach((k) => document.getElementById(k).addEventListener('input', render));
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const el = document.getElementById('sig');
+  const ok = document.getElementById('ok');
+  try {
+    const html = el.innerHTML;
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([el.innerText], { type: 'text/plain' }),
+    })]);
+    ok.textContent = 'Copied. Paste it into your signature settings.';
+  } catch (err) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { document.execCommand('copy'); ok.textContent = 'Copied. Paste it into your signature settings.'; }
+    catch (e) { ok.textContent = 'Select the preview and press Ctrl+C.'; }
+  }
+});
+
+const start = new URLSearchParams(location.search).get('who');
+load(PRESETS[start] ? start : 'zubia');
+</script>
+</body>
+</html>
