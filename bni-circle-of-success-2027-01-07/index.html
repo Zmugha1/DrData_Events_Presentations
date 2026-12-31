@@ -34,6 +34,12 @@
   .box.good { border:2px solid var(--teal); }
   .box.solid { background:var(--navy); color:var(--cream); border-color:var(--navy); }
   .box.solid h3 { color:var(--cream); }
+  .about-list div { font-size:24px; line-height:1.45; color:var(--ink); padding-left:22px; position:relative; }
+  .about-list div::before { content:""; position:absolute; left:0; top:15px; width:9px; height:9px; border-radius:50%; background:var(--teal); }
+  .path { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:28px; border-top:4px solid var(--teal); padding-top:12px; }
+  .path div { font-size:14px; line-height:1.25; color:var(--slate); }
+  .path b { display:block; font-size:16px; color:var(--navy); margin-bottom:3px; }
+  .path .now b { color:var(--teal); }
   .arrow { align-self:center; font-size:34px; color:var(--teal); font-weight:800; }
   .center { text-align:center; }
   .stack { display:flex; flex-direction:column; gap:12px; }
@@ -78,6 +84,39 @@ My book, Own Your AI. Don't Rent It., launches in January.">
   <p class="line" style="color:#FEFAF5; font-size:36px">Private AI that learns how your business decides.</p>
   <p class="sub">I build it, run it, and keep it right. You own it.</p>
   <p class="sub">Dr. Zubia Mughal, Ed.D.</p>
+</section>
+
+<!-- 1b. ABOUT ME -->
+<section data-notes="About 30 seconds. Take the time from the shadow AI slide.
+Quick version: I started in IT and instructional design in Virginia in 1999. Then global tech training at EY, cloud training at AWS, technical programs at Microsoft, a doctorate at UW-Stout, and leading AI and machine learning at Impact Networking.
+Same thread the whole way: helping people do their best work.
+Personal: I run marathons and trek. Husband and three sons. And I have an unpublished manuscript.
+If you use the 92,000 hours line, say it was a team result at a prior employer.">
+  <div style="display:grid; grid-template-columns:1.55fr 1fr; gap:56px; align-items:center">
+    <div>
+      <div class="kicker">About me</div>
+      <h2 style="margin-bottom:22px">Twenty years helping people do their best work. Now with AI.</h2>
+      <div class="about-list">
+        <div>I want every business owner to stop guessing.</div>
+        <div>Marathons and trekking.</div>
+        <div>A secret: I have an unpublished manuscript.</div>
+      </div>
+      <div class="path">
+        <div><b>1999</b><span>IT and instructional design</span></div>
+        <div><b>EY</b><span>Global tech training</span></div>
+        <div><b>AWS</b><span>Cloud training</span></div>
+        <div><b>Microsoft</b><span>Technical programs</span></div>
+        <div><b>UW-Stout</b><span>Ed.D. research</span></div>
+        <div><b>Impact</b><span>Led AI and ML</span></div>
+        <div class="now"><b>Dr. Data</b><span>Today</span></div>
+      </div>
+      <p class="src" style="margin-top:20px"><b style="color:var(--navy)">92,000+ labor hours saved a year:</b> a team result at a prior employer.</p>
+    </div>
+    <div style="text-align:center">
+      <img src="about-me.jpg" alt="Zubia with her husband and three sons" style="width:400px; height:400px; border-radius:50%; object-fit:cover; border:8px solid var(--teal)">
+      <p class="sub" style="margin-top:14px; font-size:18px">Husband and three sons. Milwaukee since 2018.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 2. SHADOW AI -->
